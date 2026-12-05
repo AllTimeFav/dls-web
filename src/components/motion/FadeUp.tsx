@@ -19,12 +19,14 @@ export function FadeUp({
   className,
   delay = 0,
   yOffset,
-  duration = DLS_DURATION.reveal,
+  duration,
   immediate = false,
   ...props
 }: FadeUpProps) {
-  const { prefersReducedMotion, travelY } = useMotionEnvironment();
-  const y = yOffset ?? travelY;
+  const { isDesktop, prefersReducedMotion, travelY } = useMotionEnvironment();
+  const y = isDesktop ? (yOffset ?? travelY) : Math.min(yOffset ?? 12, 12);
+  const activeDuration = duration ?? (isDesktop ? DLS_DURATION.reveal : DLS_DURATION.revealMobile);
+  const activeDelay = isDesktop ? delay : Math.min(delay, 0.06);
 
   if (prefersReducedMotion) {
     return <div className={className}>{children}</div>;
@@ -33,11 +35,11 @@ export function FadeUp({
   if (immediate) {
     return (
       <motion.div
-        initial={{ opacity: 0, y: Math.min(y, 18) }}
+        initial={{ opacity: 0, y: Math.min(y, 16) }}
         animate={{ opacity: 1, y: 0 }}
         transition={{
-          duration,
-          delay,
+          duration: activeDuration,
+          delay: activeDelay,
           ease: DLS_EASE,
         }}
         className={className}
@@ -54,8 +56,8 @@ export function FadeUp({
       whileInView={{ opacity: 1, y: 0 }}
       viewport={DLS_VIEWPORT}
       transition={{
-        duration,
-        delay,
+        duration: activeDuration,
+        delay: activeDelay,
         ease: DLS_EASE,
       }}
       className={className}

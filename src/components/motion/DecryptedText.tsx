@@ -1,8 +1,10 @@
 "use client";
 
 import React, { useEffect, useRef, useState } from "react";
-import { useInView, useReducedMotion } from "framer-motion";
+import { useInView } from "framer-motion";
 import { cn } from "@/lib/utils";
+import { DLS_VIEWPORT } from "./tokens";
+import { useMotionEnvironment } from "./useMotionEnvironment";
 
 const GLYPHS = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789/+-";
 
@@ -18,13 +20,13 @@ export function DecryptedText({
   scrambleOnHover = false,
 }: DecryptedTextProps) {
   const ref = useRef<HTMLSpanElement>(null);
-  const isInView = useInView(ref, { once: true, amount: "some" });
-  const prefersReducedMotion = useReducedMotion();
+  const isInView = useInView(ref, DLS_VIEWPORT);
+  const { enablePointerFx } = useMotionEnvironment();
   const [display, setDisplay] = useState(text);
   const hasPlayedRef = useRef(false);
 
   function runScramble() {
-    if (prefersReducedMotion) return;
+    if (!enablePointerFx) return;
     let iteration = 0;
     const totalFrames = Math.max(8, Math.min(14, text.length));
     const step = text.length / totalFrames;
@@ -52,20 +54,20 @@ export function DecryptedText({
   }
 
   useEffect(() => {
-    if (!isInView || hasPlayedRef.current || prefersReducedMotion) return;
+    if (!isInView || hasPlayedRef.current || !enablePointerFx) return;
     hasPlayedRef.current = true;
     const cleanup = runScramble();
     return cleanup;
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [isInView, prefersReducedMotion, text]);
+  }, [isInView, enablePointerFx, text]);
 
   return (
     <span
       ref={ref}
-      onMouseEnter={scrambleOnHover ? runScramble : undefined}
+      onMouseEnter={scrambleOnHover && enablePointerFx ? runScramble : undefined}
       className={cn("inline-block", className)}
     >
-      {display}
+      {enablePointerFx ? display : text}
     </span>
   );
 }

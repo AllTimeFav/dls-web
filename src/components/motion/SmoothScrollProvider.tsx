@@ -2,10 +2,11 @@
 
 import React, { useEffect, useRef } from "react";
 import { ReactLenis, useLenis, type LenisRef } from "lenis/react";
-import { MotionConfig, useReducedMotion } from "framer-motion";
+import { MotionConfig } from "framer-motion";
 import { usePathname } from "next/navigation";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { useMotionEnvironment } from "./useMotionEnvironment";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -18,24 +19,53 @@ function LenisScrollSync() {
   useEffect(() => {
     if (!lenis) return;
 
+    const refresh = () => {
+      lenis.resize();
+      ScrollTrigger.refresh();
+    };
+
     const hash = window.location.hash;
     if (hash) {
       const target = document.getElementById(hash.slice(1));
       if (target) {
-        requestAnimationFrame(() => {
+        refresh();
+        const raf = requestAnimationFrame(() => {
+          lenis.resize();
           lenis.scrollTo(target, { immediate: true });
           ScrollTrigger.refresh();
         });
-        return;
+        const settleTimer = window.setTimeout(refresh, 180);
+        return () => {
+          cancelAnimationFrame(raf);
+          window.clearTimeout(settleTimer);
+        };
       }
     }
 
     lenis.scrollTo(0, { immediate: true });
-    const raf = requestAnimationFrame(() => {
-      ScrollTrigger.refresh();
-    });
-    return () => cancelAnimationFrame(raf);
+    refresh();
+    const raf = requestAnimationFrame(refresh);
+    const settleTimer = window.setTimeout(refresh, 180);
+
+    return () => {
+      cancelAnimationFrame(raf);
+      window.clearTimeout(settleTimer);
+    };
   }, [pathname, lenis]);
+
+  useEffect(() => {
+    if (!lenis) return;
+
+    const ro = new ResizeObserver(() => {
+      lenis.resize();
+    });
+
+    ro.observe(document.body);
+    const main = document.querySelector("main");
+    if (main) ro.observe(main);
+
+    return () => ro.disconnect();
+  }, [lenis]);
 
   useEffect(() => {
     if (!lenis) return;
@@ -62,16 +92,37 @@ function LenisScrollSync() {
   return null;
 }
 
+function NativeRouteScrollSync() {
+  const pathname = usePathname();
+
+  useEffect(() => {
+    const hash = window.location.hash;
+    if (hash) {
+      const target = document.getElementById(hash.slice(1));
+      if (target) {
+        target.scrollIntoView();
+        return;
+      }
+    }
+    window.scrollTo(0, 0);
+  }, [pathname]);
+
+  return null;
+}
+
 export function SmoothScrollProvider({
   children,
 }: {
   children: React.ReactNode;
 }) {
-  const prefersReducedMotion = Boolean(useReducedMotion());
+  const { isDesktop, canHover, prefersReducedMotion } = useMotionEnvironment();
   const lenisRef = useRef<LenisRef>(null);
 
+  // Only run Lenis + GSAP RAF loop on desktop pointer devices; keep mobile 100% native scroll
+  const useLenisSmooth = isDesktop && canHover && !prefersReducedMotion;
+
   useEffect(() => {
-    if (prefersReducedMotion) return;
+    if (!useLenisSmooth) return;
 
     function update(time: number) {
       lenisRef.current?.lenis?.raf(time * 1000);
@@ -83,10 +134,15 @@ export function SmoothScrollProvider({
     return () => {
       gsap.ticker.remove(update);
     };
-  }, [prefersReducedMotion]);
+  }, [useLenisSmooth]);
 
-  if (prefersReducedMotion) {
-    return <MotionConfig reducedMotion="user">{children}</MotionConfig>;
+  if (!useLenisSmooth) {
+    return (
+      <MotionConfig reducedMotion="user">
+        <NativeRouteScrollSync />
+        {children}
+      </MotionConfig>
+    );
   }
 
   return (

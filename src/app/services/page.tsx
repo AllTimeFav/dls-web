@@ -66,7 +66,7 @@ export default function ServicesPage() {
           </div>
 
           <div className="relative z-10 mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
-            <div className="max-w-3xl mx-auto text-center space-y-6">
+            <div className="max-w-3xl space-y-6">
               <FadeUp immediate yOffset={10}>
                 <span className="inline-flex items-center gap-2 rounded-full border border-[var(--brand-primary)]/45 bg-[var(--brand-deep)]/70 px-4 py-1.5 text-xs font-mono uppercase tracking-[0.16em] text-white">
                   <Sparkles className="size-3.5 text-[var(--brand-primary-bright)]" />
@@ -78,13 +78,13 @@ export default function ServicesPage() {
                 as="h1"
                 immediate
                 text="The Right Digital Solutions for Your Business"
-                className="justify-center text-4xl sm:text-5xl lg:text-6xl font-extrabold leading-[1.06] text-white"
+                className="text-4xl sm:text-5xl lg:text-6xl font-extrabold leading-[1.06] text-white"
                 highlightWords={["Your", "Digital"]}
                 highlightClassName="text-[var(--brand-primary-bright)]"
               />
 
               <FadeUp immediate delay={0.14}>
-                <p className="text-base sm:text-lg text-[var(--ink-on-dark-muted)] leading-relaxed max-w-2xl mx-auto">
+                <p className="text-base sm:text-lg text-[var(--ink-on-dark-muted)] leading-relaxed max-w-2xl">
                   From targeted individual services to complete digital growth
                   packages, explore flexible solutions crafted around what your
                   brand needs next.
@@ -92,7 +92,7 @@ export default function ServicesPage() {
               </FadeUp>
 
               <FadeUp immediate delay={0.22}>
-                <div className="pt-2 flex flex-wrap items-center justify-center gap-3">
+                <div className="pt-2 flex flex-wrap items-center gap-3">
                   {TRUST_BADGES.map(({ label, icon: Icon }) => (
                     <span
                       key={label}
@@ -134,7 +134,7 @@ export default function ServicesPage() {
           <div className="pointer-events-none absolute inset-0 overflow-hidden rounded-[inherit]">
             <div
               aria-hidden="true"
-              className="absolute -bottom-24 right-1/4 size-96 rounded-full bg-[var(--brand-primary)]/20 blur-[120px]"
+              className="hidden lg:block absolute -bottom-24 right-1/4 size-96 rounded-full bg-[var(--brand-primary)]/20 blur-[120px]"
             />
           </div>
 

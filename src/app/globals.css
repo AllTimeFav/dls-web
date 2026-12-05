@@ -236,14 +236,6 @@
     animation: dls-blur-reveal 0.34s cubic-bezier(0.22, 1, 0.36, 1) both;
   }
 
-  .dls-border-beam {
-    animation: dls-beam-spin 5.5s linear infinite;
-  }
-
-  .dls-shiny-text {
-    animation: dls-shine 5.5s linear infinite;
-  }
-
   .dls-marquee-track {
     animation: dls-marquee 32s linear infinite;
   }
@@ -251,5 +243,16 @@
   .dls-marquee-wrapper:hover .dls-marquee-track,
   .dls-marquee-wrapper[data-paused="true"] .dls-marquee-track {
     animation-play-state: paused;
+  }
+}
+
+/* Keep continuous paint-heavy border-beam & metallic shine loops on desktop pointer devices */
+@media (prefers-reduced-motion: no-preference) and (hover: hover) and (pointer: fine) {
+  .dls-border-beam {
+    animation: dls-beam-spin 5.5s linear infinite;
+  }
+
+  .dls-shiny-text {
+    animation: dls-shine 5.5s linear infinite;
   }
 }

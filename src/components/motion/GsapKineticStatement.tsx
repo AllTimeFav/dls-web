@@ -113,7 +113,7 @@ export function GsapKineticStatement() {
         <InteractiveGridCanvas cellSize={52} beamCount={4} />
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-x-0 top-1/2 -translate-y-1/2 mx-auto size-[440px] rounded-full bg-[var(--brand-primary)]/22 blur-[130px]"
+          className="hidden lg:block pointer-events-none absolute inset-x-0 top-1/2 -translate-y-1/2 mx-auto size-[440px] rounded-full bg-[var(--brand-primary)]/22 blur-[130px]"
         />
 
         <div className="relative z-10 mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 text-center space-y-6">

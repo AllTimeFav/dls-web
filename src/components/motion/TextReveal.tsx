@@ -33,14 +33,20 @@ export function TextReveal({
   highlightWords = [],
   highlightClassName = "text-[var(--brand-primary-bright)]",
 }: TextRevealProps) {
-  const { prefersReducedMotion } = useMotionEnvironment();
+  const { isDesktop, prefersReducedMotion } = useMotionEnvironment();
   const containerRef = useRef<HTMLDivElement>(null);
   const isInView = useInView(containerRef, {
     once: DLS_VIEWPORT.once,
     amount: DLS_VIEWPORT.amount,
+    margin: DLS_VIEWPORT.margin,
   });
   const shouldReveal = prefersReducedMotion || immediate || isInView;
   const Tag = as;
+
+  const activeDuration = isDesktop ? DLS_DURATION.hero : DLS_DURATION.heroMobile;
+  const activeDelay = isDesktop ? delay : Math.min(delay, 0.06);
+  const activeStagger = isDesktop ? stagger : 0;
+  const initialY = isDesktop ? "105%" : "35%";
 
   const renderAnimatedMask = (content: React.ReactNode, index: number) => (
     <span
@@ -51,11 +57,11 @@ export function TextReveal({
       )}
     >
       <motion.span
-        initial={prefersReducedMotion ? false : { y: "105%", opacity: 0 }}
-        animate={shouldReveal ? { y: "0%", opacity: 1 } : { y: "105%", opacity: 0 }}
+        initial={prefersReducedMotion ? false : { y: initialY, opacity: 0 }}
+        animate={shouldReveal ? { y: "0%", opacity: 1 } : { y: initialY, opacity: 0 }}
         transition={{
-          duration: DLS_DURATION.hero,
-          delay: delay + index * stagger,
+          duration: activeDuration,
+          delay: activeDelay + index * activeStagger,
           ease: DLS_EASE,
         }}
         className="inline-block will-change-transform"
@@ -83,11 +89,11 @@ export function TextReveal({
         {lines.map((line, idx) => (
           <span key={idx} className="block overflow-hidden pb-[0.08em] -mb-[0.08em]">
             <motion.span
-              initial={{ y: "105%", opacity: 0 }}
-              animate={shouldReveal ? { y: "0%", opacity: 1 } : { y: "105%", opacity: 0 }}
+              initial={{ y: initialY, opacity: 0 }}
+              animate={shouldReveal ? { y: "0%", opacity: 1 } : { y: initialY, opacity: 0 }}
               transition={{
-                duration: DLS_DURATION.hero,
-                delay: delay + idx * stagger,
+                duration: activeDuration,
+                delay: activeDelay + idx * activeStagger,
                 ease: DLS_EASE,
               }}
               className={cn("block will-change-transform", lineClassName)}

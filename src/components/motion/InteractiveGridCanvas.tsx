@@ -65,10 +65,12 @@ export function InteractiveGridCanvas({
     );
 
     const reducedMotionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const coarseOrMobileQuery = window.matchMedia("(max-width: 1023px), (pointer: coarse)");
     let width = 0;
     let height = 0;
     let dpr = 1;
     let rafId = 0;
+    let isVisible = true;
 
     // Smooth cursor state in local canvas coords
     const pointer = {
@@ -102,10 +104,15 @@ export function InteractiveGridCanvas({
       const rect = canvas.getBoundingClientRect();
       width = Math.max(1, rect.width);
       height = Math.max(1, rect.height);
-      dpr = Math.min(window.devicePixelRatio || 1, 2);
+      dpr = coarseOrMobileQuery.matches ? 1 : Math.min(window.devicePixelRatio || 1, 2);
       canvas.width = Math.floor(width * dpr);
       canvas.height = Math.floor(height * dpr);
       ctx?.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+      if (reducedMotionQuery.matches || coarseOrMobileQuery.matches) {
+        drawStaticGrid();
+        return;
+      }
 
       if (beams.length === 0) {
         const cols = Math.ceil(width / cellSize);
@@ -136,7 +143,10 @@ export function InteractiveGridCanvas({
     }
 
     function render() {
-      if (!ctx) return;
+      if (!ctx || !isVisible) {
+        rafId = 0;
+        return;
+      }
       ctx.clearRect(0, 0, width, height);
 
       // Smooth pointer inertia
@@ -316,15 +326,31 @@ export function InteractiveGridCanvas({
     const ro = new ResizeObserver(resize);
     ro.observe(canvas);
 
-    if (reducedMotionQuery.matches) {
+    let io: IntersectionObserver | null = null;
+
+    if (reducedMotionQuery.matches || coarseOrMobileQuery.matches) {
       drawStaticGrid();
     } else {
       window.addEventListener("pointermove", handlePointerMove, { passive: true });
+      io = new IntersectionObserver(
+        ([entry]) => {
+          isVisible = Boolean(entry?.isIntersecting);
+          if (isVisible && !rafId) {
+            rafId = window.requestAnimationFrame(render);
+          } else if (!isVisible && rafId) {
+            window.cancelAnimationFrame(rafId);
+            rafId = 0;
+          }
+        },
+        { rootMargin: "120px" }
+      );
+      io.observe(canvas);
       rafId = window.requestAnimationFrame(render);
     }
 
     return () => {
       ro.disconnect();
+      io?.disconnect();
       window.removeEventListener("pointermove", handlePointerMove);
       if (rafId) window.cancelAnimationFrame(rafId);
     };

@@ -260,7 +260,7 @@ export default function HomePage() {
           <div className="pointer-events-none absolute inset-0 overflow-hidden rounded-[inherit]">
             <div
               aria-hidden="true"
-              className="absolute top-0 right-1/4 size-96 rounded-full bg-[var(--brand-primary)]/18 blur-[110px]"
+              className="hidden lg:block absolute top-0 right-1/4 size-96 rounded-full bg-[var(--brand-primary)]/18 blur-[110px]"
             />
           </div>
 

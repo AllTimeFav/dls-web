@@ -36,10 +36,10 @@ export function Navbar() {
   return (
     <header
       className={cn(
-        "fixed top-0 left-0 right-0 z-50 border-b backdrop-blur-md transition-[background-color,border-color,box-shadow] duration-200",
+        "fixed top-0 left-0 right-0 z-50 border-b lg:backdrop-blur-md transition-[background-color,border-color,box-shadow] duration-200",
         scrolled
-          ? "bg-[var(--surface-white)]/95 border-[var(--border)] shadow-[0_6px_28px_-12px_rgba(10,10,11,0.14)]"
-          : "bg-[var(--surface-black)]/85 border-white/10"
+          ? "bg-[var(--surface-white)]/98 lg:bg-[var(--surface-white)]/95 border-[var(--border)] shadow-[0_6px_28px_-12px_rgba(10,10,11,0.14)]"
+          : "bg-[var(--surface-black)]/96 lg:bg-[var(--surface-black)]/85 border-white/10"
       )}
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
