@@ -12,8 +12,8 @@ export function Footer() {
         className="pointer-events-none absolute -top-40 left-0 size-96 rounded-full bg-[var(--brand-deep)]/65 blur-3xl"
       />
 
-      <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-14 sm:py-16">
-        <div className="grid grid-cols-1 md:grid-cols-12 gap-10 lg:gap-12">
+      <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 pt-14 pb-20 sm:pt-16 sm:pb-16">
+        <div className="grid grid-cols-1 md:grid-cols-12 gap-10 lg:gap-10">
           {/* Brand Column */}
           <div className="md:col-span-4 space-y-5">
             <Link href="/" className="inline-block">
@@ -73,7 +73,7 @@ export function Footer() {
             </ul>
           </div>
 
-          {/* Get In Touch Column */}
+          {/* Get In Touch Column (Wide enough so email never breaks mid-word) */}
           <div className="md:col-span-3 space-y-4">
             <h3 className="text-sm font-semibold tracking-wide text-white">
               Get In Touch
@@ -82,10 +82,10 @@ export function Footer() {
               <li>
                 <a
                   href={`mailto:${SITE_INFO.email}`}
-                  className="inline-flex items-center gap-2.5 hover:text-white transition-colors break-all"
+                  className="inline-flex items-center gap-2 hover:text-white transition-colors text-[13px] lg:text-sm whitespace-nowrap"
                 >
                   <Mail className="size-4 shrink-0 text-[var(--brand-primary-bright)]" />
-                  {SITE_INFO.email}
+                  <span>{SITE_INFO.email}</span>
                 </a>
               </li>
               <li>
@@ -93,26 +93,27 @@ export function Footer() {
                   href={SITE_INFO.whatsappUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2.5 hover:text-white transition-colors"
+                  className="inline-flex items-center gap-2 hover:text-white transition-colors"
                 >
                   <MessageCircle className="size-4 shrink-0 text-[var(--brand-primary-bright)]" />
-                  {SITE_INFO.phone}
+                  <span>{SITE_INFO.phone}</span>
                 </a>
               </li>
-              <li className="inline-flex items-center gap-2.5">
+              <li className="inline-flex items-center gap-2">
                 <MapPin className="size-4 shrink-0 text-[var(--brand-primary-bright)]" />
-                {SITE_INFO.location}
+                <span>{SITE_INFO.location}</span>
               </li>
             </ul>
           </div>
         </div>
 
-        {/* Bottom Copyright Bar */}
-        <div className="mt-12 pt-6 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-[var(--ink-on-dark-muted)]">
+        {/* Bottom Copyright Bar (Kept clear of bottom-right WhatsApp button) */}
+        <div className="mt-12 pt-6 border-t border-white/10 flex flex-col sm:flex-row sm:items-center gap-3 sm:gap-6 text-xs text-[var(--ink-on-dark-muted)] sm:pr-52">
           <p>{SITE_INFO.copyright}</p>
-          <p className="text-white/50">
-            Creativity Backed by Logic.
-          </p>
+          <span aria-hidden="true" className="hidden sm:inline text-white/25">
+            |
+          </span>
+          <p className="text-white/60">Creativity Backed by Logic.</p>
         </div>
       </div>
     </footer>

@@ -179,14 +179,47 @@
 @keyframes dls-blur-reveal {
   0% {
     opacity: 0;
-    filter: blur(8px);
-    transform: translate3d(0, 12px, 0);
+    filter: blur(6px);
+    transform: translate3d(0, 10px, 0);
   }
   100% {
     opacity: 1;
     filter: blur(0);
     transform: translate3d(0, 0, 0);
   }
+}
+
+@property --dls-beam-angle {
+  syntax: "<angle>";
+  initial-value: 0deg;
+  inherits: false;
+}
+
+@keyframes dls-beam-spin {
+  to {
+    --dls-beam-angle: 360deg;
+  }
+}
+
+.dls-border-beam {
+  padding: 1.5px;
+  background: conic-gradient(
+    from var(--dls-beam-angle),
+    transparent 0deg,
+    transparent 240deg,
+    var(--brand-primary) 295deg,
+    var(--brand-primary-bright) 330deg,
+    var(--brand-sand) 348deg,
+    transparent 360deg
+  );
+  -webkit-mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  mask-composite: exclude;
 }
 
 .dls-shiny-text {
@@ -206,7 +239,11 @@
 
 @media (prefers-reduced-motion: no-preference) {
   .dls-blur-word {
-    animation: dls-blur-reveal 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+    animation: dls-blur-reveal 0.34s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  .dls-border-beam {
+    animation: dls-beam-spin 5.5s linear infinite;
   }
 
   .dls-shiny-text {

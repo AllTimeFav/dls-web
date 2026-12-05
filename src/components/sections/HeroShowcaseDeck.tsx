@@ -15,6 +15,8 @@ import {
   TrendingUp,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
+import { AnimatedBorderBeam } from "@/components/motion/AnimatedBorderBeam";
+import { DecryptedText } from "@/components/motion/DecryptedText";
 
 interface SlideItem {
   id: string;
@@ -119,6 +121,7 @@ export function HeroShowcaseDeck() {
     >
       {/* Main Interactive Showcase Card */}
       <div className="relative flex-1 rounded-2xl border border-white/12 bg-gradient-to-br from-[#161115] via-[#0e0c0e] to-[#1a0d14] p-5 sm:p-7 shadow-[0_24px_80px_-20px_rgba(138,55,81,0.45)] overflow-hidden">
+        <AnimatedBorderBeam />
         {/* Top Burgundy Ambient Radial Glow */}
         <div
           aria-hidden="true"
@@ -152,6 +155,7 @@ export function HeroShowcaseDeck() {
             <button
               type="button"
               onClick={handleNext}
+              data-cursor="Next"
               aria-label="Next showcase slide"
               className="inline-flex items-center justify-center size-7 rounded-full border border-white/15 bg-white/5 text-white hover:bg-[var(--brand-primary)] hover:border-[var(--brand-primary)] transition-colors"
             >
@@ -184,7 +188,7 @@ export function HeroShowcaseDeck() {
                 <div className="space-y-1.5">
                   <span className="inline-flex items-center gap-1.5 font-mono text-xs uppercase tracking-wider text-[var(--brand-sand)]">
                     <Sparkles className="size-3 text-[var(--brand-primary-bright)]" />
-                    {current.eyebrow}
+                    <DecryptedText text={current.eyebrow} />
                   </span>
                   <h3 className="text-xl sm:text-2xl font-bold text-white leading-snug">
                     {current.title}

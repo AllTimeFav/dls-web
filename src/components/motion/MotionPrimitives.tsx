@@ -49,7 +49,7 @@ export function BlurText({
   text,
   className,
   delay = 0,
-  stagger = 0.06,
+  stagger = 0.032,
   highlightWords = [],
   highlightClassName = "text-[var(--brand-primary-bright)]",
 }: BlurTextProps) {
@@ -97,13 +97,15 @@ interface RevealProps extends HTMLMotionProps<"div"> {
   children: React.ReactNode;
   delay?: number;
   yOffset?: number;
+  immediate?: boolean;
 }
 
 export function Reveal({
   children,
   className,
   delay = 0,
-  yOffset = 20,
+  yOffset = 18,
+  immediate = false,
   ...props
 }: RevealProps) {
   const prefersReducedMotion = useReducedMotion();
@@ -112,13 +114,31 @@ export function Reveal({
     return <div className={className}>{children}</div>;
   }
 
+  if (immediate) {
+    return (
+      <motion.div
+        initial={{ opacity: 0, y: Math.min(yOffset, 12) }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{
+          duration: 0.4,
+          delay,
+          ease: [0.22, 1, 0.36, 1],
+        }}
+        className={className}
+        {...props}
+      >
+        {children}
+      </motion.div>
+    );
+  }
+
   return (
     <motion.div
       initial={{ opacity: 0, y: yOffset }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, amount: "some" }}
       transition={{
-        duration: 0.55,
+        duration: 0.5,
         delay,
         ease: [0.22, 1, 0.36, 1],
       }}
@@ -338,9 +358,16 @@ export function MagneticButton({
       onMouseMove={handleMouseMove}
       onMouseLeave={handleMouseLeave}
       style={prefersReducedMotion ? undefined : { x, y }}
-      className={cn("inline-block", className)}
+      className={cn(
+        "group/mag relative inline-block overflow-hidden rounded-xl",
+        className
+      )}
     >
       {children}
+      <span
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-white/22 to-transparent transition-transform duration-700 ease-out group-hover/mag:translate-x-full"
+      />
     </motion.div>
   );
 }

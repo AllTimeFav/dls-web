@@ -11,6 +11,7 @@ export function WhatsAppButton() {
       href={SITE_INFO.whatsappUrl}
       target="_blank"
       rel="noopener noreferrer"
+      data-cursor="Chat"
       aria-label="Chat with Digital Logical Solutions on WhatsApp"
       initial={{ opacity: 0, scale: 0.85 }}
       animate={{ opacity: 1, scale: 1 }}

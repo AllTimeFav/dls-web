@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import { Suspense } from "react";
 import { Sparkles } from "lucide-react";
 import { BlurText, Reveal } from "@/components/motion/MotionPrimitives";
+import { InteractiveGridCanvas } from "@/components/motion/InteractiveGridCanvas";
+import { DecryptedText } from "@/components/motion/DecryptedText";
 import { ContactForm } from "@/components/sections/ContactForm";
 import { ContactDirectCards } from "@/components/sections/ContactDirectCards";
 
@@ -18,10 +20,7 @@ export default function ContactPage() {
           1. FOCUSED DARK HEADER
           =================================================================== */}
       <section className="relative overflow-hidden bg-[var(--surface-black)] text-white pt-32 pb-20 sm:pt-36 sm:pb-24">
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0 bg-arch-grid-dark opacity-60"
-        />
+        <InteractiveGridCanvas cellSize={56} beamCount={5} />
         <div
           aria-hidden="true"
           className="pointer-events-none absolute -top-28 right-1/3 size-[420px] rounded-full bg-[var(--brand-primary)]/22 blur-[120px]"
@@ -29,10 +28,10 @@ export default function ContactPage() {
 
         <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="max-w-3xl space-y-5">
-            <Reveal yOffset={10}>
+            <Reveal immediate yOffset={10}>
               <span className="inline-flex items-center gap-2 rounded-full border border-[var(--brand-primary)]/45 bg-[var(--brand-deep)]/65 px-4 py-1.5 text-xs font-mono uppercase tracking-[0.16em] text-white">
                 <Sparkles className="size-3.5 text-[var(--brand-primary-bright)]" />
-                Get In Touch
+                <DecryptedText text="Get In Touch" />
               </span>
             </Reveal>
 
@@ -44,7 +43,7 @@ export default function ContactPage() {
               />
             </h1>
 
-            <Reveal delay={0.18}>
+            <Reveal immediate delay={0.14}>
               <p className="text-base sm:text-lg text-[var(--ink-on-dark-muted)] leading-relaxed max-w-2xl">
                 Reach out to us for business enquiries, project discussions, and
                 tailored digital proposals. Our team is ready to move your ideas
@@ -63,10 +62,10 @@ export default function ContactPage() {
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
             {/* Left Direct Contact Info */}
             <div className="lg:col-span-5 space-y-6">
-              <Reveal>
+              <Reveal immediate delay={0.08}>
                 <div className="space-y-2">
                   <span className="font-mono text-xs font-semibold uppercase tracking-[0.16em] text-[var(--brand-primary)]">
-                    Contact Information
+                    <DecryptedText text="Contact Information" />
                   </span>
                   <h2 className="text-2xl sm:text-3xl font-bold text-[var(--ink-primary)]">
                     Get in Touch
@@ -78,17 +77,17 @@ export default function ContactPage() {
                 </div>
               </Reveal>
 
-              <Reveal delay={0.1}>
+              <Reveal immediate delay={0.14}>
                 <ContactDirectCards />
               </Reveal>
             </div>
 
             {/* Right Interactive Contact Form */}
             <div className="lg:col-span-7 space-y-6">
-              <Reveal>
+              <Reveal immediate delay={0.08}>
                 <div className="space-y-2">
                   <span className="font-mono text-xs font-semibold uppercase tracking-[0.16em] text-[var(--brand-primary)]">
-                    Send Us a Message
+                    <DecryptedText text="Send Us a Message" />
                   </span>
                   <h2
                     id="contact-form-heading"
@@ -103,7 +102,7 @@ export default function ContactPage() {
                 </div>
               </Reveal>
 
-              <Reveal delay={0.1}>
+              <Reveal immediate delay={0.16}>
                 <Suspense
                   fallback={
                     <div className="h-[460px] rounded-3xl border border-[var(--border)] bg-[var(--surface-subtle)] animate-pulse" />

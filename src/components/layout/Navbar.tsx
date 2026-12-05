@@ -34,27 +34,42 @@ export function Navbar() {
   return (
     <header
       className={cn(
-        "fixed top-0 left-0 right-0 z-50 transition-all duration-300",
+        "fixed top-0 left-0 right-0 z-50 border-b backdrop-blur-md transition-[background-color,border-color,box-shadow] duration-200",
         scrolled
-          ? "bg-[var(--surface-white)]/92 backdrop-blur-md border-b border-[var(--border)] shadow-[0_6px_28px_-12px_rgba(10,10,11,0.14)]"
-          : "bg-[var(--surface-black)]/80 backdrop-blur-md border-b border-white/10"
+          ? "bg-[var(--surface-white)]/95 border-[var(--border)] shadow-[0_6px_28px_-12px_rgba(10,10,11,0.14)]"
+          : "bg-[var(--surface-black)]/85 border-white/10"
       )}
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="flex h-16 sm:h-[72px] items-center justify-between gap-4">
-          {/* Official DLS Logo (Swaps dark/light asset automatically) */}
+          {/* Synchronized Logo Swap (Preload both so switching is instant with zero desync) */}
           <Link
             href="/"
-            className="flex items-center shrink-0 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--brand-primary)] rounded-sm"
+            className="relative flex items-center shrink-0 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--brand-primary)] rounded-sm"
             aria-label={SITE_INFO.name}
           >
             <Image
-              src={scrolled ? "/images/dls-logo.png" : "/images/dls-logo-light.png"}
+              src="/images/dls-logo-light.png"
               alt="Digital Logical Solutions"
               width={215}
               height={35}
               priority
-              className="h-7 sm:h-8 w-auto object-contain"
+              className={cn(
+                "h-7 sm:h-8 w-auto object-contain transition-opacity duration-150",
+                scrolled ? "opacity-0 pointer-events-none" : "opacity-100"
+              )}
+            />
+            <Image
+              src="/images/dls-logo.png"
+              alt=""
+              aria-hidden="true"
+              width={215}
+              height={35}
+              priority
+              className={cn(
+                "absolute inset-0 h-7 sm:h-8 w-auto object-contain transition-opacity duration-150",
+                scrolled ? "opacity-100" : "opacity-0 pointer-events-none"
+              )}
             />
           </Link>
 
@@ -71,7 +86,7 @@ export function Navbar() {
                   key={link.href}
                   href={link.href}
                   className={cn(
-                    "relative px-4 py-2 text-sm font-medium transition-colors rounded-lg",
+                    "relative px-4 py-2 text-sm font-medium transition-colors duration-200 rounded-lg",
                     scrolled
                       ? isActive
                         ? "text-[var(--brand-primary)]"
@@ -98,9 +113,10 @@ export function Navbar() {
           <div className="flex items-center gap-3">
             <Link
               href="/contact"
+              data-cursor="Start"
               className={cn(
                 buttonVariants({ size: "default" }),
-                "hidden md:inline-flex h-10 px-5 rounded-lg bg-[var(--brand-primary)] hover:bg-[var(--brand-primary-hover)] text-white font-semibold shadow-[0_6px_20px_-6px_var(--brand-primary-glow)] transition-all"
+                "hidden md:inline-flex h-10 px-5 rounded-lg bg-[var(--brand-primary)] hover:bg-[var(--brand-primary-hover)] text-white font-semibold shadow-[0_6px_20px_-6px_var(--brand-primary-glow)] transition-colors duration-200"
               )}
             >
               Start a Project
@@ -112,7 +128,7 @@ export function Navbar() {
               <SheetTrigger
                 aria-label="Open menu"
                 className={cn(
-                  "md:hidden inline-flex items-center justify-center size-10 rounded-lg border transition-colors",
+                  "md:hidden inline-flex items-center justify-center size-10 rounded-lg border transition-colors duration-200",
                   scrolled
                     ? "border-[var(--border)] bg-white text-[var(--ink-primary)] hover:bg-[var(--surface-subtle)]"
                     : "border-white/15 bg-white/5 text-white hover:bg-white/10"
@@ -164,7 +180,9 @@ export function Navbar() {
                 <div className="mt-auto pt-6 border-t border-white/10 space-y-4">
                   <div className="text-xs text-[var(--ink-on-dark-muted)] space-y-1">
                     <p className="font-medium text-white">{SITE_INFO.email}</p>
-                    <p>{SITE_INFO.phone} · {SITE_INFO.location}</p>
+                    <p>
+                      {SITE_INFO.phone} · {SITE_INFO.location}
+                    </p>
                   </div>
                   <Link
                     href="/contact"

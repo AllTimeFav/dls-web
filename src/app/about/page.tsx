@@ -7,11 +7,14 @@ import {
   BlurText,
   MagneticButton,
   Reveal,
-  ShinyText,
   SpotlightCard,
   StaggerContainer,
   StaggerItem,
 } from "@/components/motion/MotionPrimitives";
+import { InteractiveGridCanvas } from "@/components/motion/InteractiveGridCanvas";
+import { AnimatedBorderBeam } from "@/components/motion/AnimatedBorderBeam";
+import { DecryptedText } from "@/components/motion/DecryptedText";
+import { GsapKineticStatement } from "@/components/motion/GsapKineticStatement";
 import { PillarIcon } from "@/components/shared/ServiceIcon";
 import { CtaBanner } from "@/components/shared/CtaBanner";
 import { cn } from "@/lib/utils";
@@ -28,10 +31,7 @@ export default function AboutPage() {
           1. ABOUT EDITORIAL DARK HERO
           =================================================================== */}
       <section className="relative overflow-hidden bg-[var(--surface-black)] text-white pt-32 pb-20 sm:pt-36 sm:pb-24">
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0 bg-arch-grid-dark opacity-60"
-        />
+        <InteractiveGridCanvas cellSize={56} beamCount={5} />
         <div
           aria-hidden="true"
           className="pointer-events-none absolute -top-28 right-1/4 size-[440px] rounded-full bg-[var(--brand-primary)]/22 blur-[120px]"
@@ -39,10 +39,10 @@ export default function AboutPage() {
 
         <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="max-w-3xl space-y-6">
-            <Reveal yOffset={10}>
+            <Reveal immediate yOffset={10}>
               <span className="inline-flex items-center gap-2 rounded-full border border-[var(--brand-primary)]/45 bg-[var(--brand-deep)]/65 px-4 py-1.5 text-xs font-mono uppercase tracking-[0.16em] text-white">
                 <Sparkles className="size-3.5 text-[var(--brand-primary-bright)]" />
-                About Digital Logical Solutions
+                <DecryptedText text="About Digital Logical Solutions" />
               </span>
             </Reveal>
 
@@ -54,19 +54,19 @@ export default function AboutPage() {
               />
             </h1>
 
-            <Reveal delay={0.18}>
+            <Reveal immediate delay={0.14}>
               <p className="text-lg sm:text-xl text-white/90 font-medium leading-relaxed">
                 {ABOUT_CONTENT.heroSubtitle}
               </p>
             </Reveal>
 
-            <Reveal delay={0.26}>
+            <Reveal immediate delay={0.2}>
               <p className="text-base text-[var(--ink-on-dark-muted)] leading-relaxed max-w-2xl">
                 {ABOUT_CONTENT.heroBody}
               </p>
             </Reveal>
 
-            <Reveal delay={0.34}>
+            <Reveal immediate delay={0.26}>
               <div className="pt-2">
                 <MagneticButton>
                   <Link
@@ -95,7 +95,8 @@ export default function AboutPage() {
             {/* Bespoke Brand Visual Block (Replaces Stock Desk Photo) */}
             <div className="lg:col-span-5">
               <Reveal>
-                <SpotlightCard className="p-8 sm:p-10 bg-[var(--surface-black)] text-white">
+                <SpotlightCard className="relative p-8 sm:p-10 bg-[var(--surface-black)] text-white">
+                  <AnimatedBorderBeam />
                   <div className="space-y-8">
                     <div className="flex items-center justify-between border-b border-white/10 pb-5">
                       <span className="font-mono text-xs uppercase tracking-[0.18em] text-[var(--brand-sand)]">
@@ -252,36 +253,9 @@ export default function AboutPage() {
       </section>
 
       {/* ===================================================================
-          5. KINETIC STATEMENT BAND ("YOURS ... NEXT?")
+          5. GSAP SCRUBBED KINETIC STATEMENT BAND ("YOURS ... NEXT?")
           =================================================================== */}
-      <section className="relative overflow-hidden bg-[var(--surface-black)] text-white py-20 sm:py-24">
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0 bg-arch-grid-dark opacity-50"
-        />
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-x-0 top-1/2 -translate-y-1/2 mx-auto size-[420px] rounded-full bg-[var(--brand-primary)]/20 blur-[130px]"
-        />
-
-        <div className="relative z-10 mx-auto max-w-5xl px-4 sm:px-6 lg:px-8 text-center space-y-4">
-          <Reveal>
-            <p className="text-3xl sm:text-5xl font-extrabold tracking-tight leading-tight text-white">
-              We help businesses like{" "}
-              <ShinyText className="italic">YOURS</ShinyText> to scale.
-            </p>
-          </Reveal>
-          <Reveal delay={0.12}>
-            <p className="text-3xl sm:text-5xl font-extrabold tracking-tight text-white">
-              Are you{" "}
-              <span className="text-[var(--brand-primary-bright)] italic">
-                NEXT
-              </span>
-              ?
-            </p>
-          </Reveal>
-        </div>
-      </section>
+      <GsapKineticStatement />
 
       {/* ===================================================================
           6. OUR PROMISE

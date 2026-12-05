@@ -18,6 +18,8 @@ import {
   StaggerItem,
   TiltedCard,
 } from "@/components/motion/MotionPrimitives";
+import { InteractiveGridCanvas } from "@/components/motion/InteractiveGridCanvas";
+import { DecryptedText } from "@/components/motion/DecryptedText";
 import { HeroShowcaseDeck } from "@/components/sections/HeroShowcaseDeck";
 import { HomeProcessTimeline } from "@/components/sections/HomeProcessTimeline";
 import { PillarIcon, ServiceIcon } from "@/components/shared/ServiceIcon";
@@ -31,11 +33,8 @@ export default function HomePage() {
           1. CINEMATIC DARK HERO (Inspired by func.media + React Bits)
           =================================================================== */}
       <section className="relative overflow-hidden bg-[var(--surface-black)] text-white pt-28 sm:pt-32">
-        {/* Architectural Grid & Burgundy Ambient Depth */}
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0 bg-arch-grid-dark opacity-70"
-        />
+        {/* Mouse-following Interactive Grid & Burgundy Ambient Depth */}
+        <InteractiveGridCanvas cellSize={56} beamCount={6} />
         <div
           aria-hidden="true"
           className="pointer-events-none absolute -top-36 left-1/4 size-[520px] rounded-full bg-[var(--brand-primary)]/22 blur-[120px]"
@@ -49,10 +48,10 @@ export default function HomePage() {
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-10 items-center">
             {/* Left Copy Column */}
             <div className="lg:col-span-6 space-y-7">
-              <Reveal yOffset={12}>
+              <Reveal immediate yOffset={10}>
                 <div className="inline-flex items-center gap-2.5 rounded-full border border-[var(--brand-primary)]/45 bg-[var(--brand-deep)]/65 px-4 py-1.5 text-xs font-medium tracking-wider uppercase text-white">
                   <Sparkles className="size-3.5 text-[var(--brand-primary-bright)]" />
-                  <span>{SITE_INFO.tagline}</span>
+                  <DecryptedText text={SITE_INFO.tagline} />
                 </div>
               </Reveal>
 
@@ -60,11 +59,11 @@ export default function HomePage() {
                 <BlurText
                   text="Creativity Backed by Logic."
                   highlightWords={["Logic"]}
-                  highlightClassName="text-[var(--brand-primary-bright)] underline decoration-[var(--brand-primary)]/60 decoration-4 underline-offset-8"
+                  highlightClassName="text-[var(--brand-primary-bright)] underline decoration-[var(--brand-primary-bright)]/70 decoration-4 underline-offset-8"
                 />
               </h1>
 
-              <Reveal delay={0.2}>
+              <Reveal immediate delay={0.14}>
                 <p className="text-base sm:text-lg text-[var(--ink-on-dark-muted)] leading-relaxed max-w-xl">
                   Strategic marketing, impactful content, and modern digital
                   experiences engineered to help your business attract, engage,
@@ -72,11 +71,12 @@ export default function HomePage() {
                 </p>
               </Reveal>
 
-              <Reveal delay={0.3}>
+              <Reveal immediate delay={0.22}>
                 <div className="flex flex-wrap items-center gap-4 pt-1">
                   <MagneticButton>
                     <Link
                       href="/contact"
+                      data-cursor="Start"
                       className={cn(
                         buttonVariants({ size: "lg" }),
                         "h-12 px-7 rounded-xl bg-[var(--brand-primary)] hover:bg-[var(--brand-primary-hover)] text-white font-semibold shadow-[0_12px_32px_-8px_var(--brand-primary)] transition-all"
@@ -89,6 +89,7 @@ export default function HomePage() {
 
                   <Link
                     href="/services"
+                    data-cursor="Explore"
                     className={cn(
                       buttonVariants({ variant: "outline", size: "lg" }),
                       "h-12 px-6 rounded-xl border-white/20 bg-white/5 text-white hover:bg-white hover:text-[var(--ink-primary)] font-medium transition-all"
@@ -100,7 +101,7 @@ export default function HomePage() {
               </Reveal>
 
               {/* Micro Credibility Strip */}
-              <Reveal delay={0.38}>
+              <Reveal immediate delay={0.28}>
                 <div className="pt-4 border-t border-white/10 grid grid-cols-3 gap-4 max-w-lg">
                   <div>
                     <div className="font-mono text-lg sm:text-xl font-bold text-white">
@@ -132,7 +133,7 @@ export default function HomePage() {
 
             {/* Right Interactive Showcase Deck */}
             <div className="lg:col-span-6">
-              <Reveal delay={0.18} yOffset={24}>
+              <Reveal immediate delay={0.14} yOffset={16}>
                 <HeroShowcaseDeck />
               </Reveal>
             </div>
@@ -153,7 +154,7 @@ export default function HomePage() {
               <div className="space-y-3 max-w-xl">
                 <span className="inline-flex items-center gap-2 font-mono text-xs font-semibold uppercase tracking-[0.16em] text-[var(--brand-primary)]">
                   <span className="h-px w-6 bg-[var(--brand-primary)]" />
-                  Our Expertise
+                  <DecryptedText text="Our Expertise" />
                 </span>
                 <h2 className="text-3xl sm:text-4xl font-bold text-[var(--ink-primary)]">
                   Services Built for Growth.
@@ -173,6 +174,7 @@ export default function HomePage() {
                 <TiltedCard>
                   <Link
                     href={`/services#${service.slug}`}
+                    data-cursor="Explore"
                     className="group flex h-full flex-col justify-between rounded-2xl border border-[var(--border)] bg-[var(--surface-white)] p-7 transition-all duration-300 hover:border-[var(--brand-primary)] hover:shadow-[0_20px_50px_-24px_rgba(138,55,81,0.35)]"
                   >
                     <div className="space-y-5">
@@ -224,7 +226,7 @@ export default function HomePage() {
               <div className="space-y-3 max-w-xl">
                 <span className="inline-flex items-center gap-2 font-mono text-xs font-semibold uppercase tracking-[0.16em] text-[var(--brand-primary-bright)]">
                   <span className="h-px w-6 bg-[var(--brand-primary-bright)]" />
-                  What Makes Us Different
+                  <DecryptedText text="What Makes Us Different" />
                 </span>
                 <h2 className="text-3xl sm:text-4xl font-bold text-white">
                   Why Choose Us?
@@ -271,7 +273,7 @@ export default function HomePage() {
               <div className="space-y-3 max-w-xl">
                 <span className="inline-flex items-center gap-2 font-mono text-xs font-semibold uppercase tracking-[0.16em] text-[var(--brand-primary)]">
                   <span className="h-px w-6 bg-[var(--brand-primary)]" />
-                  Simple &amp; Transparent Process
+                  <DecryptedText text="Simple & Transparent Process" />
                 </span>
                 <h2 className="text-3xl sm:text-4xl font-bold text-[var(--ink-primary)]">
                   How It Works

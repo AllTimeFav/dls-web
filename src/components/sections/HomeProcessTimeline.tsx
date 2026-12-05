@@ -1,57 +1,119 @@
 "use client";
 
 import React, { useRef } from "react";
-import { motion, useReducedMotion, useScroll, useTransform } from "framer-motion";
+import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { useGSAP } from "@gsap/react";
 import { PROCESS_STEPS } from "@/data/site";
-import { Reveal } from "@/components/motion/MotionPrimitives";
+import { DecryptedText } from "@/components/motion/DecryptedText";
+
+gsap.registerPlugin(ScrollTrigger, useGSAP);
 
 export function HomeProcessTimeline() {
   const containerRef = useRef<HTMLDivElement>(null);
-  const prefersReducedMotion = useReducedMotion();
+  const beamRef = useRef<HTMLDivElement>(null);
 
-  const { scrollYProgress } = useScroll({
-    target: containerRef,
-    offset: ["start 80%", "end 55%"],
-  });
+  useGSAP(
+    () => {
+      const mm = gsap.matchMedia();
+      mm.add("(prefers-reduced-motion: no-preference)", () => {
+        if (beamRef.current) {
+          gsap.fromTo(
+            beamRef.current,
+            { scaleX: 0 },
+            {
+              scaleX: 1,
+              ease: "none",
+              scrollTrigger: {
+                trigger: containerRef.current,
+                start: "top 78%",
+                end: "bottom 55%",
+                scrub: 0.6,
+              },
+            }
+          );
+        }
 
-  const lineScaleX = useTransform(scrollYProgress, [0, 1], [0, 1]);
+        const cards = gsap.utils.toArray<HTMLElement>("[data-process-card]");
+        const nodes = gsap.utils.toArray<HTMLElement>("[data-process-node]");
+
+        gsap.fromTo(
+          cards,
+          { y: 24, opacity: 0.35 },
+          {
+            y: 0,
+            opacity: 1,
+            duration: 0.55,
+            stagger: 0.12,
+            ease: "power2.out",
+            scrollTrigger: {
+              trigger: containerRef.current,
+              start: "top 80%",
+              once: true,
+            },
+          }
+        );
+
+        nodes.forEach((node, idx) => {
+          gsap.to(node, {
+            backgroundColor: "var(--brand-primary)",
+            boxShadow: "0 0 22px var(--brand-primary-glow)",
+            scale: 1.06,
+            duration: 0.35,
+            scrollTrigger: {
+              trigger: containerRef.current,
+              start: `top ${75 - idx * 6}%`,
+              toggleActions: "play none none reverse",
+            },
+          });
+        });
+      });
+      return () => mm.revert();
+    },
+    { scope: containerRef }
+  );
 
   return (
     <div ref={containerRef} className="relative pt-4">
-      {/* Animated Connecting Progress Beam (Desktop) */}
+      {/* GSAP Scroll-Scrubbed Connecting Progress Beam (Desktop) */}
       <div
         aria-hidden="true"
         className="hidden lg:block absolute top-[44px] left-[12.5%] right-[12.5%] h-[2px] bg-[var(--line-subtle)]"
       >
-        <motion.div
-          style={prefersReducedMotion ? { scaleX: 1 } : { scaleX: lineScaleX }}
-          className="h-full w-full origin-left bg-gradient-to-r from-[var(--brand-deep)] via-[var(--brand-primary)] to-[var(--brand-primary-bright)] shadow-[0_0_10px_var(--brand-primary-glow)]"
+        <div
+          ref={beamRef}
+          className="h-full w-full origin-left bg-gradient-to-r from-[var(--brand-deep)] via-[var(--brand-primary)] to-[var(--brand-primary-bright)] shadow-[0_0_12px_var(--brand-primary-glow)] will-change-transform"
         />
       </div>
 
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-        {PROCESS_STEPS.map((item, idx) => (
-          <Reveal key={item.step} delay={idx * 0.08}>
-            <div className="group relative h-full rounded-2xl border border-[var(--border)] bg-[var(--surface-white)] p-6 transition-all duration-300 hover:border-[var(--brand-primary)] hover:shadow-[0_18px_40px_-20px_rgba(138,55,81,0.28)]">
-              {/* Step Node */}
-              <div className="mb-5 flex items-center justify-between">
-                <div className="relative z-10 inline-flex size-12 items-center justify-center rounded-xl bg-[var(--surface-black)] font-mono text-sm font-bold text-white ring-4 ring-[var(--surface-white)] transition-colors duration-300 group-hover:bg-[var(--brand-primary)]">
-                  {item.step}
-                </div>
-                <span className="h-px flex-1 mx-3 bg-[var(--line-subtle)] lg:hidden" />
-                <span className="font-mono text-xs uppercase tracking-widest text-[var(--brand-primary)] font-semibold">
-                  Step {item.step}
-                </span>
+        {PROCESS_STEPS.map((item) => (
+          <div
+            key={item.step}
+            data-process-card
+            className="group relative h-full rounded-2xl border border-[var(--border)] bg-[var(--surface-white)] p-6 transition-all duration-300 hover:border-[var(--brand-primary)] hover:-translate-y-1 hover:shadow-[0_18px_40px_-20px_rgba(138,55,81,0.3)]"
+          >
+            {/* Step Node */}
+            <div className="mb-5 flex items-center justify-between">
+              <div
+                data-process-node
+                className="relative z-10 inline-flex size-12 items-center justify-center rounded-xl bg-[var(--surface-black)] font-mono text-sm font-bold text-white ring-4 ring-[var(--surface-white)] transition-colors duration-300"
+              >
+                {item.step}
               </div>
-
-              <h3 className="text-lg font-bold text-[var(--ink-primary)] mb-2">
-                {item.title}
-              </h3>
-              <p className="text-sm text-[var(--ink-muted)] leading-relaxed">
-                {item.description}
-              </p>
+              <span className="h-px flex-1 mx-3 bg-[var(--line-subtle)] lg:hidden" />
+              <span className="font-mono text-xs uppercase tracking-widest text-[var(--brand-primary)] font-semibold">
+                <DecryptedText text={`Step ${item.step}`} />
+              </span>
             </div>
-          </Reveal>
+
+            <h3 className="text-lg font-bold text-[var(--ink-primary)] mb-2">
+              {item.title}
+            </h3>
+            <p className="text-sm text-[var(--ink-muted)] leading-relaxed">
+              {item.description}
+            </p>
+          </div>
         ))}
       </div>
     </div>

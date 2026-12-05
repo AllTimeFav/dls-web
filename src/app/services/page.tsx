@@ -14,6 +14,8 @@ import {
   StaggerContainer,
   StaggerItem,
 } from "@/components/motion/MotionPrimitives";
+import { InteractiveGridCanvas } from "@/components/motion/InteractiveGridCanvas";
+import { DecryptedText } from "@/components/motion/DecryptedText";
 import { ServicesExplorer } from "@/components/sections/ServicesExplorer";
 import { PillarIcon } from "@/components/shared/ServiceIcon";
 import { CtaBanner } from "@/components/shared/CtaBanner";
@@ -37,10 +39,7 @@ export default function ServicesPage() {
           1. SERVICES DARK EDITORIAL HERO (Replaces Pricing — Zero Prices)
           =================================================================== */}
       <section className="relative overflow-hidden bg-[var(--surface-black)] text-white pt-32 pb-20 sm:pt-36 sm:pb-24">
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0 bg-arch-grid-dark opacity-65"
-        />
+        <InteractiveGridCanvas cellSize={56} beamCount={5} />
         <div
           aria-hidden="true"
           className="pointer-events-none absolute -top-28 left-1/3 size-[460px] rounded-full bg-[var(--brand-primary)]/24 blur-[120px]"
@@ -48,10 +47,10 @@ export default function ServicesPage() {
 
         <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="max-w-3xl mx-auto text-center space-y-6">
-            <Reveal yOffset={10}>
+            <Reveal immediate yOffset={10}>
               <span className="inline-flex items-center gap-2 rounded-full border border-[var(--brand-primary)]/45 bg-[var(--brand-deep)]/70 px-4 py-1.5 text-xs font-mono uppercase tracking-[0.16em] text-white">
                 <Sparkles className="size-3.5 text-[var(--brand-primary-bright)]" />
-                Tailored Digital Capabilities
+                <DecryptedText text="Tailored Digital Capabilities" />
               </span>
             </Reveal>
 
@@ -64,7 +63,7 @@ export default function ServicesPage() {
               />
             </h1>
 
-            <Reveal delay={0.18}>
+            <Reveal immediate delay={0.14}>
               <p className="text-base sm:text-lg text-[var(--ink-on-dark-muted)] leading-relaxed max-w-2xl mx-auto">
                 From targeted individual services to complete digital growth
                 packages, explore flexible solutions crafted around what your
@@ -72,7 +71,7 @@ export default function ServicesPage() {
               </p>
             </Reveal>
 
-            <Reveal delay={0.28}>
+            <Reveal immediate delay={0.22}>
               <div className="pt-2 flex flex-wrap items-center justify-center gap-3">
                 {TRUST_BADGES.map(({ label, icon: Icon }) => (
                   <span

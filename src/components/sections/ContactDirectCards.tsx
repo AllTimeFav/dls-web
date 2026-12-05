@@ -42,6 +42,7 @@ export function ContactDirectCards() {
             <button
               type="button"
               onClick={copyEmail}
+              data-cursor="Copy"
               className="mt-1 inline-flex items-center gap-1.5 text-xs font-medium text-[var(--brand-primary)] hover:underline cursor-pointer"
             >
               {copied ? (
@@ -65,6 +66,7 @@ export function ContactDirectCards() {
         href={SITE_INFO.whatsappUrl}
         target="_blank"
         rel="noopener noreferrer"
+        data-cursor="Chat"
         className="block rounded-2xl border border-[var(--border)] bg-[var(--surface-white)] p-5 transition-colors hover:border-[var(--brand-primary)] group"
       >
         <div className="flex items-start gap-4">
