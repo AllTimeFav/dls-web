@@ -166,16 +166,16 @@ export function HeroCapabilityIndex() {
                     transition={{ duration: 0.26, ease: [0.22, 1, 0.36, 1] }}
                     className="overflow-hidden"
                   >
-                    <div className="px-5 pb-4 pl-13 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-                      <p className="text-sm text-[var(--ink-on-dark-muted)] leading-relaxed max-w-md">
+                    <div className="px-5 pb-4 pl-13 space-y-2.5">
+                      <p className="text-sm text-[var(--ink-on-dark-muted)] leading-relaxed max-w-lg">
                         {item.summary}
                       </p>
                       <Link
                         href={`/services#${item.slug}`}
                         data-cursor="Explore"
-                        className="shrink-0 inline-flex items-center gap-1.5 text-xs font-mono font-semibold uppercase tracking-wider text-white hover:text-[var(--brand-primary-bright)] transition-colors"
+                        className="inline-flex items-center gap-1.5 text-xs font-mono font-semibold uppercase tracking-wider text-white hover:text-[var(--brand-primary-bright)] transition-colors"
                       >
-                        Explore
+                        Explore Scope
                         <ArrowRight className="size-3.5 text-[var(--brand-primary-bright)]" />
                       </Link>
                     </div>
