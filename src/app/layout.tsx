@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import { Inter, JetBrains_Mono, Plus_Jakarta_Sans } from "next/font/google";
-import { MotionConfig } from "framer-motion";
 import "./globals.css";
 import { SITE_INFO } from "@/data/site";
 import { Navbar } from "@/components/layout/Navbar";
@@ -8,6 +7,7 @@ import { Footer } from "@/components/layout/Footer";
 import { WhatsAppButton } from "@/components/layout/WhatsAppButton";
 import { ScrollProgressBar } from "@/components/motion/MotionPrimitives";
 import { CursorFollower } from "@/components/motion/CursorFollower";
+import { SmoothScrollProvider } from "@/components/motion/SmoothScrollProvider";
 
 const plusJakarta = Plus_Jakarta_Sans({
   subsets: ["latin"],
@@ -46,14 +46,14 @@ export default function RootLayout({
       className={`${plusJakarta.variable} ${inter.variable} ${jetbrainsMono.variable} h-full`}
     >
       <body className="min-h-full flex flex-col bg-[var(--background)] text-[var(--foreground)]">
-        <MotionConfig reducedMotion="user">
+        <SmoothScrollProvider>
           <ScrollProgressBar />
           <CursorFollower />
           <Navbar />
           <main className="flex-1">{children}</main>
           <Footer />
           <WhatsAppButton />
-        </MotionConfig>
+        </SmoothScrollProvider>
       </body>
     </html>
   );

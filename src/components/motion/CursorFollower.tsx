@@ -22,7 +22,7 @@ export function CursorFollower() {
 
   useEffect(() => {
     if (prefersReducedMotion) return;
-    const finePointer = window.matchMedia("(pointer: fine)");
+    const finePointer = window.matchMedia("(hover: hover) and (pointer: fine)");
     if (!finePointer.matches) return;
 
     const enableTimer = window.setTimeout(() => setEnabled(true), 0);

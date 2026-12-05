@@ -165,7 +165,7 @@ export function HeroShowcaseDeck() {
         </div>
 
         {/* Animated Slide Content */}
-        <div className="relative z-10 pt-5 min-h-[295px] sm:min-h-[310px] flex flex-col justify-between">
+        <div className="relative z-10 pt-5 min-h-[268px] sm:min-h-[282px] flex flex-col justify-between">
           <AnimatePresence mode="wait">
             <motion.div
               key={current.id}

@@ -16,6 +16,8 @@ import {
   SheetTrigger,
 } from "@/components/ui/sheet";
 import { cn } from "@/lib/utils";
+import { MagneticButton } from "@/components/motion/MagneticButton";
+import { DLS_SPRING } from "@/components/motion/tokens";
 
 export function Navbar() {
   const pathname = usePathname();
@@ -99,9 +101,9 @@ export function Navbar() {
                   {link.label}
                   {isActive && (
                     <motion.span
-                      layoutId="dls-nav-underline"
-                      transition={{ type: "spring", stiffness: 380, damping: 32 }}
-                      className="absolute inset-x-4 bottom-0.5 h-[2px] rounded-full bg-[var(--brand-primary)]"
+                      layoutId="active-nav-indicator"
+                      transition={DLS_SPRING}
+                      className="absolute inset-x-4 bottom-0.5 h-[2px] rounded-full bg-[var(--brand-primary)] shadow-[0_0_8px_var(--brand-primary-glow)]"
                     />
                   )}
                 </Link>
@@ -111,17 +113,19 @@ export function Navbar() {
 
           {/* Desktop CTA + Mobile Drawer Trigger */}
           <div className="flex items-center gap-3">
-            <Link
-              href="/contact"
-              data-cursor="Start"
-              className={cn(
-                buttonVariants({ size: "default" }),
-                "hidden md:inline-flex h-10 px-5 rounded-lg bg-[var(--brand-primary)] hover:bg-[var(--brand-primary-hover)] text-white font-semibold shadow-[0_6px_20px_-6px_var(--brand-primary-glow)] transition-colors duration-200"
-              )}
-            >
-              Start a Project
-              <ArrowRight className="size-4" />
-            </Link>
+            <MagneticButton className="hidden md:inline-block rounded-lg">
+              <Link
+                href="/contact"
+                data-cursor="Start"
+                className={cn(
+                  buttonVariants({ size: "default" }),
+                  "h-10 px-5 rounded-lg bg-[var(--brand-primary)] hover:bg-[var(--brand-primary-hover)] text-white font-semibold shadow-[0_6px_20px_-6px_var(--brand-primary-glow)] transition-colors duration-200"
+                )}
+              >
+                Start a Project
+                <ArrowRight className="size-4" />
+              </Link>
+            </MagneticButton>
 
             {/* Mobile Sheet Navigation */}
             <Sheet open={open} onOpenChange={setOpen}>

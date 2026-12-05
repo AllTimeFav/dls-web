@@ -7,13 +7,18 @@ import {
   AccordionItem,
   AccordionTrigger,
 } from "@/components/ui/accordion";
+import { SpotlightCard } from "@/components/motion/MotionPrimitives";
+import { FadeUp } from "@/components/motion/FadeUp";
+import { TextReveal } from "@/components/motion/TextReveal";
+import { StaggerGrid, StaggerGridItem } from "@/components/motion/StaggerGrid";
 import {
-  BlurText,
-  Reveal,
-  SpotlightCard,
-  StaggerContainer,
-  StaggerItem,
-} from "@/components/motion/MotionPrimitives";
+  CurtainStack,
+  StackingSection,
+} from "@/components/motion/StackingSection";
+import {
+  SectionProgressRail,
+  type RailSection,
+} from "@/components/motion/SectionProgressRail";
 import { InteractiveGridCanvas } from "@/components/motion/InteractiveGridCanvas";
 import { DecryptedText } from "@/components/motion/DecryptedText";
 import { ServicesExplorer } from "@/components/sections/ServicesExplorer";
@@ -32,159 +37,212 @@ const TRUST_BADGES = [
   { label: "Accountable Delivery", icon: CheckCircle2 },
 ];
 
+const SERVICES_SECTIONS: RailSection[] = [
+  { id: "services-hero", label: "Overview" },
+  { id: "solutions", label: "Solutions" },
+  { id: "control", label: "Control" },
+  { id: "faq", label: "FAQ" },
+];
+
 export default function ServicesPage() {
   return (
     <>
-      {/* ===================================================================
-          1. SERVICES DARK EDITORIAL HERO (Replaces Pricing — Zero Prices)
-          =================================================================== */}
-      <section className="relative overflow-hidden bg-[var(--surface-black)] text-white pt-36 pb-24 sm:pt-44 sm:pb-28">
-        <InteractiveGridCanvas cellSize={56} beamCount={5} showAurora={false} />
+      <SectionProgressRail sections={SERVICES_SECTIONS} />
 
-        <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="max-w-3xl mx-auto text-center space-y-6">
-            <Reveal immediate yOffset={10}>
-              <span className="inline-flex items-center gap-2 rounded-full border border-[var(--brand-primary)]/45 bg-[var(--brand-deep)]/70 px-4 py-1.5 text-xs font-mono uppercase tracking-[0.16em] text-white">
-                <Sparkles className="size-3.5 text-[var(--brand-primary-bright)]" />
-                <DecryptedText text="Tailored Digital Capabilities" />
-              </span>
-            </Reveal>
+      <CurtainStack>
+        {/* =================================================================
+            1. SERVICES DARK EDITORIAL HERO
+            ================================================================= */}
+        <StackingSection
+          id="services-hero"
+          label="Overview"
+          zIndex={10}
+          theme="dark"
+          isFirst
+          className="min-h-[88svh] lg:min-h-screen flex items-center pt-32 pb-20 sm:pt-40 sm:pb-24"
+        >
+          <div className="pointer-events-none absolute inset-0 overflow-hidden">
+            <InteractiveGridCanvas cellSize={56} beamCount={5} showAurora={false} />
+          </div>
 
-            <h1 className="text-4xl sm:text-5xl lg:text-6xl font-extrabold leading-[1.06] text-white">
-              <BlurText
+          <div className="relative z-10 mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
+            <div className="max-w-3xl mx-auto text-center space-y-6">
+              <FadeUp immediate yOffset={10}>
+                <span className="inline-flex items-center gap-2 rounded-full border border-[var(--brand-primary)]/45 bg-[var(--brand-deep)]/70 px-4 py-1.5 text-xs font-mono uppercase tracking-[0.16em] text-white">
+                  <Sparkles className="size-3.5 text-[var(--brand-primary-bright)]" />
+                  <DecryptedText text="Tailored Digital Capabilities" />
+                </span>
+              </FadeUp>
+
+              <TextReveal
+                as="h1"
+                immediate
                 text="The Right Digital Solutions for Your Business"
-                className="justify-center"
+                className="justify-center text-4xl sm:text-5xl lg:text-6xl font-extrabold leading-[1.06] text-white"
                 highlightWords={["Your", "Digital"]}
                 highlightClassName="text-[var(--brand-primary-bright)]"
               />
-            </h1>
 
-            <Reveal immediate delay={0.14}>
-              <p className="text-base sm:text-lg text-[var(--ink-on-dark-muted)] leading-relaxed max-w-2xl mx-auto">
-                From targeted individual services to complete digital growth
-                packages, explore flexible solutions crafted around what your
-                brand needs next.
-              </p>
-            </Reveal>
+              <FadeUp immediate delay={0.14}>
+                <p className="text-base sm:text-lg text-[var(--ink-on-dark-muted)] leading-relaxed max-w-2xl mx-auto">
+                  From targeted individual services to complete digital growth
+                  packages, explore flexible solutions crafted around what your
+                  brand needs next.
+                </p>
+              </FadeUp>
 
-            <Reveal immediate delay={0.22}>
-              <div className="pt-2 flex flex-wrap items-center justify-center gap-3">
-                {TRUST_BADGES.map(({ label, icon: Icon }) => (
-                  <span
-                    key={label}
-                    className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-4 py-2 text-xs font-medium text-white/90"
-                  >
-                    <Icon className="size-3.5 text-[var(--brand-primary-bright)]" />
-                    {label}
-                  </span>
-                ))}
-              </div>
-            </Reveal>
+              <FadeUp immediate delay={0.22}>
+                <div className="pt-2 flex flex-wrap items-center justify-center gap-3">
+                  {TRUST_BADGES.map(({ label, icon: Icon }) => (
+                    <span
+                      key={label}
+                      className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-4 py-2 text-xs font-medium text-white/90"
+                    >
+                      <Icon className="size-3.5 text-[var(--brand-primary-bright)]" />
+                      {label}
+                    </span>
+                  ))}
+                </div>
+              </FadeUp>
+            </div>
           </div>
-        </div>
-      </section>
+        </StackingSection>
 
-      {/* ===================================================================
-          2. INTERACTIVE SERVICES & GROWTH PACKAGES EXPLORER
-          =================================================================== */}
-      <ServicesExplorer />
+        {/* =================================================================
+            2. INTERACTIVE SERVICES & GROWTH PACKAGES EXPLORER (Curtain-Up)
+            ================================================================= */}
+        <StackingSection
+          id="solutions"
+          label="Solutions"
+          zIndex={12}
+          theme="light"
+          fullHeight={false}
+        >
+          <ServicesExplorer />
+        </StackingSection>
 
-      {/* ===================================================================
-          3. SOLUTIONS THAT PUT YOU IN CONTROL — Dark 2x2 Spotlight Grid
-          =================================================================== */}
-      <section className="relative bg-[var(--surface-black)] text-white py-20 sm:py-24 overflow-hidden">
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute -bottom-24 right-1/4 size-96 rounded-full bg-[var(--brand-primary)]/20 blur-[120px]"
-        />
+        {/* =================================================================
+            3. SOLUTIONS THAT PUT YOU IN CONTROL — Dark 2x2 Curtain-Up Grid
+            ================================================================= */}
+        <StackingSection
+          id="control"
+          label="Control"
+          zIndex={14}
+          theme="dark"
+          className="py-20 sm:py-24 flex items-center"
+        >
+          <div className="pointer-events-none absolute inset-0 overflow-hidden rounded-[inherit]">
+            <div
+              aria-hidden="true"
+              className="absolute -bottom-24 right-1/4 size-96 rounded-full bg-[var(--brand-primary)]/20 blur-[120px]"
+            />
+          </div>
 
-        <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <Reveal>
+          <div className="relative z-10 mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
             <div className="text-center max-w-2xl mx-auto space-y-3 mb-14">
-              <span className="font-mono text-xs font-semibold uppercase tracking-[0.16em] text-[var(--brand-primary-bright)]">
-                Why Choose Our Services
-              </span>
-              <h2 className="text-3xl sm:text-4xl font-bold text-white">
-                Solutions That Put You in Control
-              </h2>
-              <p className="text-sm sm:text-base text-[var(--ink-on-dark-muted)]">
-                Flexible digital execution designed around clarity, focus, and
-                zero unnecessary commitments.
-              </p>
+              <FadeUp>
+                <span className="font-mono text-xs font-semibold uppercase tracking-[0.16em] text-[var(--brand-primary-bright)]">
+                  Why Choose Our Services
+                </span>
+              </FadeUp>
+              <TextReveal
+                as="h2"
+                text="Solutions That Put You in Control"
+                className="justify-center text-3xl sm:text-4xl font-bold text-white"
+              />
+              <FadeUp delay={0.12}>
+                <p className="text-sm sm:text-base text-[var(--ink-on-dark-muted)]">
+                  Flexible digital execution designed around clarity, focus, and
+                  zero unnecessary commitments.
+                </p>
+              </FadeUp>
             </div>
-          </Reveal>
 
-          <StaggerContainer className="grid grid-cols-1 md:grid-cols-2 gap-6">
-            {SERVICES_CONTROL_PILLARS.map((item) => (
-              <StaggerItem key={item.title} className="h-full">
-                <SpotlightCard className="h-full p-7 sm:p-8">
-                  <div className="flex items-start gap-5">
-                    <div className="shrink-0 inline-flex size-12 items-center justify-center rounded-xl border border-[var(--brand-primary)]/45 bg-[var(--brand-primary)]/15 text-[var(--brand-primary-bright)]">
-                      <PillarIcon name={item.icon} className="size-5" />
+            <StaggerGrid className="grid grid-cols-1 md:grid-cols-2 gap-6">
+              {SERVICES_CONTROL_PILLARS.map((item) => (
+                <StaggerGridItem key={item.title} className="h-full">
+                  <SpotlightCard className="h-full p-7 sm:p-8">
+                    <div className="flex items-start gap-5">
+                      <div className="shrink-0 inline-flex size-12 items-center justify-center rounded-xl border border-[var(--brand-primary)]/45 bg-[var(--brand-primary)]/15 text-[var(--brand-primary-bright)]">
+                        <PillarIcon name={item.icon} className="size-5" />
+                      </div>
+                      <div className="space-y-2">
+                        <h3 className="text-lg sm:text-xl font-bold text-white">
+                          {item.title}
+                        </h3>
+                        <p className="text-sm text-[var(--ink-on-dark-muted)] leading-relaxed">
+                          {item.description}
+                        </p>
+                      </div>
                     </div>
-                    <div className="space-y-2">
-                      <h3 className="text-lg sm:text-xl font-bold text-white">
-                        {item.title}
-                      </h3>
-                      <p className="text-sm text-[var(--ink-on-dark-muted)] leading-relaxed">
-                        {item.description}
-                      </p>
-                    </div>
-                  </div>
-                </SpotlightCard>
-              </StaggerItem>
-            ))}
-          </StaggerContainer>
-        </div>
-      </section>
-
-      {/* ===================================================================
-          4. FREQUENTLY ASKED QUESTIONS — White Accessible Accordion
-          =================================================================== */}
-      <section className="bg-[var(--surface-white)] pt-20 pb-6 sm:pt-24">
-        <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
-          <Reveal>
-            <div className="text-center space-y-3 mb-12">
-              <span className="font-mono text-xs font-semibold uppercase tracking-[0.16em] text-[var(--brand-primary)]">
-                Clarity First
-              </span>
-              <h2 className="text-3xl sm:text-4xl font-bold text-[var(--ink-primary)]">
-                Frequently Asked Questions
-              </h2>
-              <p className="text-sm sm:text-base text-[var(--ink-muted)]">
-                Have questions before getting started? Find quick answers about
-                our capabilities and process.
-              </p>
-            </div>
-          </Reveal>
-
-          <Reveal delay={0.1}>
-            <Accordion className="space-y-3">
-              {FAQS.map((faq) => (
-                <AccordionItem
-                  key={faq.id}
-                  value={faq.id}
-                  className="rounded-2xl border border-[var(--border)] bg-[var(--surface-white)] px-6 py-1 data-open:border-[var(--brand-primary)] transition-colors"
-                >
-                  <AccordionTrigger className="py-5 text-base font-semibold text-[var(--ink-primary)] hover:no-underline hover:text-[var(--brand-primary)]">
-                    {faq.question}
-                  </AccordionTrigger>
-                  <AccordionContent className="pb-5 text-sm sm:text-base text-[var(--ink-secondary)] leading-relaxed">
-                    {faq.answer}
-                  </AccordionContent>
-                </AccordionItem>
+                  </SpotlightCard>
+                </StaggerGridItem>
               ))}
-            </Accordion>
-          </Reveal>
-        </div>
-      </section>
+            </StaggerGrid>
+          </div>
+        </StackingSection>
 
-      <CtaBanner
-        title="Ready to Take Your Business Forward?"
-        description="Tell us about your business goals and let's define the right digital solution to help you grow."
-        ctaLabel="Request a Proposal"
-        ctaHref="/contact"
-      />
+        {/* =================================================================
+            4. FREQUENTLY ASKED QUESTIONS & CTA (Curtain-Up White)
+            ================================================================= */}
+        <StackingSection
+          id="faq"
+          label="FAQ"
+          zIndex={16}
+          theme="light"
+          isLast
+          fullHeight={false}
+        >
+          <div className="pt-20 pb-6 sm:pt-24">
+            <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
+              <div className="text-center space-y-3 mb-12">
+                <FadeUp>
+                  <span className="font-mono text-xs font-semibold uppercase tracking-[0.16em] text-[var(--brand-primary)]">
+                    Clarity First
+                  </span>
+                </FadeUp>
+                <TextReveal
+                  as="h2"
+                  text="Frequently Asked Questions"
+                  className="justify-center text-3xl sm:text-4xl font-bold text-[var(--ink-primary)]"
+                />
+                <FadeUp delay={0.1}>
+                  <p className="text-sm sm:text-base text-[var(--ink-muted)]">
+                    Have questions before getting started? Find quick answers about
+                    our capabilities and process.
+                  </p>
+                </FadeUp>
+              </div>
+
+              <FadeUp delay={0.12}>
+                <Accordion multiple={false} className="space-y-3">
+                  {FAQS.map((faq) => (
+                    <AccordionItem
+                      key={faq.id}
+                      value={faq.id}
+                      className="rounded-2xl border border-[var(--border)] bg-[var(--surface-white)] px-6 py-1 transition-[border-color,box-shadow] duration-200 data-open:border-[var(--brand-primary)] data-open:shadow-[0_14px_34px_-20px_rgba(138,55,81,0.35)]"
+                    >
+                      <AccordionTrigger className="py-5 text-base font-semibold text-[var(--ink-primary)] hover:no-underline hover:text-[var(--brand-primary)]">
+                        {faq.question}
+                      </AccordionTrigger>
+                      <AccordionContent className="pb-5 text-sm sm:text-base text-[var(--ink-secondary)] leading-relaxed">
+                        {faq.answer}
+                      </AccordionContent>
+                    </AccordionItem>
+                  ))}
+                </Accordion>
+              </FadeUp>
+            </div>
+          </div>
+
+          <CtaBanner
+            title="Ready to Take Your Business Forward?"
+            description="Tell us about your business goals and let's define the right digital solution to help you grow."
+            ctaLabel="Request a Proposal"
+            ctaHref="/contact"
+          />
+        </StackingSection>
+      </CurtainStack>
     </>
   );
 }

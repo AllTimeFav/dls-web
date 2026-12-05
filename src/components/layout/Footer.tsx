@@ -5,7 +5,7 @@ import { NAV_LINKS, SERVICES, SITE_INFO } from "@/data/site";
 
 export function Footer() {
   return (
-    <footer className="relative bg-[var(--surface-black)] text-white border-t border-[var(--brand-primary)]/35 overflow-hidden">
+    <footer className="relative z-[38] bg-[var(--surface-black)] text-white border-t border-[var(--brand-primary)]/35 overflow-hidden">
       {/* Subtle Brand Deep Plum radial accent */}
       <div
         aria-hidden="true"

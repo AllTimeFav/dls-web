@@ -2,18 +2,19 @@
 
 import React, { useState } from "react";
 import Link from "next/link";
-import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
+import { AnimatePresence, motion } from "framer-motion";
 import { ArrowRight, Check, Sparkles } from "lucide-react";
 import { GROWTH_PACKAGES, SERVICES } from "@/data/site";
 import { buttonVariants } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import {
-  MagneticButton,
-  Reveal,
-  SpotlightCard,
-  TiltedCard,
-} from "@/components/motion/MotionPrimitives";
+import { SpotlightCard } from "@/components/motion/MotionPrimitives";
+import { FadeUp } from "@/components/motion/FadeUp";
+import { TextReveal } from "@/components/motion/TextReveal";
+import { StaggerGrid, StaggerGridItem } from "@/components/motion/StaggerGrid";
+import { MagneticButton } from "@/components/motion/MagneticButton";
+import { DLS_DURATION, DLS_EASE, DLS_SPRING } from "@/components/motion/tokens";
+import { useMotionEnvironment } from "@/components/motion/useMotionEnvironment";
 import { AnimatedBorderBeam } from "@/components/motion/AnimatedBorderBeam";
 import { DecryptedText } from "@/components/motion/DecryptedText";
 import { ServiceIcon } from "@/components/shared/ServiceIcon";
@@ -29,26 +30,30 @@ const TAB_OPTIONS: { value: ViewMode; label: string }[] = [
 
 export function ServicesExplorer() {
   const [view, setView] = useState<ViewMode>("all");
-  const prefersReducedMotion = useReducedMotion();
+  const { prefersReducedMotion } = useMotionEnvironment();
 
   const showServices = view === "all" || view === "services";
   const showPackages = view === "all" || view === "packages";
 
   return (
-    <section className="bg-[var(--surface-white)] py-16 sm:py-20">
+    <div className="bg-[var(--surface-white)] py-16 sm:py-20">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 space-y-14">
         {/* Interactive Filter Tabs with Single Sliding Pill */}
-        <Reveal>
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 border-b border-[var(--border)]">
-            <div className="space-y-1">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 border-b border-[var(--border)]">
+          <div className="space-y-1">
+            <FadeUp>
               <span className="font-mono text-xs font-semibold uppercase tracking-[0.16em] text-[var(--brand-primary)]">
                 <DecryptedText text="Explore Solutions" />
               </span>
-              <h2 className="text-2xl sm:text-3xl font-bold text-[var(--ink-primary)]">
-                Tailored Services &amp; Growth Packages
-              </h2>
-            </div>
+            </FadeUp>
+            <TextReveal
+              as="h2"
+              text="Tailored Services & Growth Packages"
+              className="text-2xl sm:text-3xl font-bold text-[var(--ink-primary)]"
+            />
+          </div>
 
+          <FadeUp delay={0.1}>
             <Tabs
               value={view}
               onValueChange={(val) => setView((val as ViewMode) || "all")}
@@ -71,7 +76,7 @@ export function ServicesExplorer() {
                       {active && (
                         <motion.span
                           layoutId="services-tab-pill"
-                          transition={{ type: "spring", stiffness: 400, damping: 32 }}
+                          transition={DLS_SPRING}
                           className="absolute inset-0 z-0 rounded-lg bg-[var(--brand-primary)] shadow-xs"
                         />
                       )}
@@ -81,8 +86,8 @@ export function ServicesExplorer() {
                 })}
               </TabsList>
             </Tabs>
-          </div>
-        </Reveal>
+          </FadeUp>
+        </div>
 
         <AnimatePresence mode="wait">
           <motion.div
@@ -90,7 +95,7 @@ export function ServicesExplorer() {
             initial={prefersReducedMotion ? { opacity: 1 } : { opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
             exit={prefersReducedMotion ? { opacity: 0 } : { opacity: 0, y: -6 }}
-            transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
+            transition={{ duration: DLS_DURATION.micro, ease: DLS_EASE }}
             className="space-y-20"
           >
             {/* ===============================================================
@@ -111,17 +116,13 @@ export function ServicesExplorer() {
                   </p>
                 </div>
 
-                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <StaggerGrid className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
                   {SERVICES.map((service) => (
-                    <div
-                      key={service.slug}
-                      id={service.slug}
-                      className="scroll-mt-24 h-full"
-                    >
-                      <TiltedCard maxTilt={4}>
+                    <StaggerGridItem key={service.slug} className="h-full">
+                      <div id={service.slug} className="scroll-mt-24 h-full">
                         <article
                           data-cursor="Explore"
-                          className="group flex h-full flex-col justify-between rounded-2xl border border-[var(--border)] bg-[var(--surface-white)] p-7 transition-all duration-300 hover:border-[var(--brand-primary)] hover:shadow-[0_22px_50px_-24px_rgba(138,55,81,0.35)]"
+                          className="group flex h-full flex-col justify-between rounded-2xl border border-[var(--border)] bg-[var(--surface-white)] p-7 transition-[border-color,transform,box-shadow] duration-300 hover:-translate-y-0.5 hover:border-[var(--brand-primary)] hover:shadow-[0_22px_50px_-24px_rgba(138,55,81,0.35)]"
                         >
                           <div className="space-y-5">
                             <div className="flex items-center justify-between gap-3">
@@ -176,10 +177,10 @@ export function ServicesExplorer() {
                             </Link>
                           </div>
                         </article>
-                      </TiltedCard>
-                    </div>
+                      </div>
+                    </StaggerGridItem>
                   ))}
-                </div>
+                </StaggerGrid>
               </div>
             )}
 
@@ -202,149 +203,150 @@ export function ServicesExplorer() {
                   </p>
                 </div>
 
-                <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 items-stretch">
+                <StaggerGrid className="grid grid-cols-1 lg:grid-cols-3 gap-6 items-stretch">
                   {GROWTH_PACKAGES.map((pkg) =>
                     pkg.featured ? (
-                      <article key={pkg.slug} className="h-full">
-                        <SpotlightCard
-                          spotlightColor="rgba(168, 69, 101, 0.32)"
-                          className="relative flex h-full flex-col justify-between rounded-3xl border-[var(--brand-primary)] bg-[var(--surface-black)] p-8 text-white shadow-[0_28px_70px_-24px_rgba(138,55,81,0.65)]"
-                        >
-                          <AnimatedBorderBeam />
-                          <div className="flex h-full flex-col justify-between">
-                            <div className="space-y-5">
-                              <div className="flex items-center justify-between gap-2">
-                                <span className="font-mono text-xs uppercase tracking-widest text-[var(--brand-sand)]">
-                                  Recommended
-                                </span>
-                                {pkg.badge && (
-                                  <span className="inline-flex items-center gap-1 rounded-full bg-[var(--brand-primary)] px-3 py-1 text-xs font-semibold text-white">
-                                    <Sparkles className="size-3" />
-                                    {pkg.badge}
-                                  </span>
-                                )}
-                              </div>
-
-                              <div className="space-y-2">
-                                <h4 className="text-2xl font-bold text-white">
-                                  {pkg.name}
-                                </h4>
-                                <p className="text-sm text-[var(--ink-on-dark-muted)] leading-relaxed">
-                                  {pkg.tagline}
-                                </p>
-                              </div>
-
-                              <p className="text-xs text-white/85 border-l-2 border-[var(--brand-primary-bright)] pl-3 py-0.5">
-                                <span className="font-mono uppercase tracking-wider text-[var(--brand-sand)] block mb-0.5">
-                                  Ideal For
-                                </span>
-                                {pkg.idealFor}
-                              </p>
-
-                              <div className="space-y-3 pt-2 border-t border-white/10">
-                                <span className="block font-mono text-xs uppercase tracking-wider text-[var(--brand-primary-bright)] font-semibold">
-                                  What&apos;s Included
-                                </span>
-                                <ul className="space-y-2.5">
-                                  {pkg.included.map((item) => (
-                                    <li
-                                      key={item}
-                                      className="flex items-start gap-2.5 text-sm text-white/90"
-                                    >
-                                      <Check className="size-4 shrink-0 text-[var(--brand-primary-bright)] mt-0.5" />
-                                      <span>{item}</span>
-                                    </li>
-                                  ))}
-                                </ul>
-                              </div>
-                            </div>
-
-                            <div className="mt-8 pt-6 border-t border-white/12">
-                              <MagneticButton className="w-full">
-                                <Link
-                                  href={`/contact?service=${pkg.slug}`}
-                                  data-cursor="Select"
-                                  className={cn(
-                                    buttonVariants({ size: "lg" }),
-                                    "w-full h-12 rounded-xl bg-[var(--brand-primary)] hover:bg-[var(--brand-primary-hover)] text-white font-semibold shadow-[0_12px_30px_-8px_var(--brand-primary)]"
-                                  )}
-                                >
-                                  Request Custom Scope
-                                  <ArrowRight className="size-4" />
-                                </Link>
-                              </MagneticButton>
-                            </div>
-                          </div>
-                        </SpotlightCard>
-                      </article>
-                    ) : (
-                      <article
-                        key={pkg.slug}
-                        className="flex h-full flex-col justify-between rounded-3xl border border-[var(--border)] bg-[var(--surface-white)] p-8 transition-all duration-300 hover:border-[var(--brand-primary)] hover:shadow-[0_22px_50px_-24px_rgba(138,55,81,0.3)]"
-                      >
-                        <div className="space-y-5">
-                          <div className="flex items-center justify-between">
-                            <span className="font-mono text-xs uppercase tracking-widest text-[var(--brand-primary)] font-semibold">
-                              Growth Tier
-                            </span>
-                          </div>
-
-                          <div className="space-y-2">
-                            <h4 className="text-2xl font-bold text-[var(--ink-primary)]">
-                              {pkg.name}
-                            </h4>
-                            <p className="text-sm text-[var(--ink-muted)] leading-relaxed">
-                              {pkg.tagline}
-                            </p>
-                          </div>
-
-                          <p className="text-xs text-[var(--ink-secondary)] border-l-2 border-[var(--brand-primary)] pl-3 py-0.5">
-                            <span className="font-mono uppercase tracking-wider text-[var(--brand-primary)] font-semibold block mb-0.5">
-                              Ideal For
-                            </span>
-                            {pkg.idealFor}
-                          </p>
-
-                          <div className="space-y-3 pt-2 border-t border-[var(--border)]">
-                            <span className="block font-mono text-xs uppercase tracking-wider text-[var(--ink-primary)] font-semibold">
-                              What&apos;s Included
-                            </span>
-                            <ul className="space-y-2.5">
-                              {pkg.included.map((item) => (
-                                <li
-                                  key={item}
-                                  className="flex items-start gap-2.5 text-sm text-[var(--ink-secondary)]"
-                                >
-                                  <Check className="size-4 shrink-0 text-[var(--brand-primary)] mt-0.5" />
-                                  <span>{item}</span>
-                                </li>
-                              ))}
-                            </ul>
-                          </div>
-                        </div>
-
-                        <div className="mt-8 pt-6 border-t border-[var(--border)]">
-                          <Link
-                            href={`/contact?service=${pkg.slug}`}
-                            data-cursor="Select"
-                            className={cn(
-                              buttonVariants({ size: "lg" }),
-                              "w-full h-12 rounded-xl bg-[var(--surface-black)] hover:bg-[var(--brand-primary)] text-white font-semibold transition-colors"
-                            )}
+                      <StaggerGridItem key={pkg.slug} className="h-full">
+                        <article className="h-full">
+                          <SpotlightCard
+                            spotlightColor="rgba(168, 69, 101, 0.34)"
+                            className="relative flex h-full flex-col justify-between rounded-3xl border-[var(--brand-primary)] bg-[var(--surface-black)] p-8 text-white shadow-[0_28px_70px_-24px_rgba(138,55,81,0.65)]"
                           >
-                            Request Custom Scope
-                            <ArrowRight className="size-4" />
-                          </Link>
-                        </div>
-                      </article>
+                            <AnimatedBorderBeam />
+                            <div className="flex h-full flex-col justify-between">
+                              <div className="space-y-5">
+                                <div className="flex items-center justify-between gap-2">
+                                  <span className="font-mono text-xs uppercase tracking-widest text-[var(--brand-sand)]">
+                                    Recommended
+                                  </span>
+                                  {pkg.badge && (
+                                    <span className="inline-flex items-center gap-1 rounded-full bg-[var(--brand-primary)] px-3 py-1 text-xs font-semibold text-white">
+                                      <Sparkles className="size-3" />
+                                      {pkg.badge}
+                                    </span>
+                                  )}
+                                </div>
+
+                                <div className="space-y-2">
+                                  <h4 className="text-2xl font-bold text-white">
+                                    {pkg.name}
+                                  </h4>
+                                  <p className="text-sm text-[var(--ink-on-dark-muted)] leading-relaxed">
+                                    {pkg.tagline}
+                                  </p>
+                                </div>
+
+                                <p className="text-xs text-white/85 border-l-2 border-[var(--brand-primary-bright)] pl-3 py-0.5">
+                                  <span className="font-mono uppercase tracking-wider text-[var(--brand-sand)] block mb-0.5">
+                                    Ideal For
+                                  </span>
+                                  {pkg.idealFor}
+                                </p>
+
+                                <div className="space-y-3 pt-2 border-t border-white/10">
+                                  <span className="block font-mono text-xs uppercase tracking-wider text-[var(--brand-primary-bright)] font-semibold">
+                                    What&apos;s Included
+                                  </span>
+                                  <ul className="space-y-2.5">
+                                    {pkg.included.map((item) => (
+                                      <li
+                                        key={item}
+                                        className="flex items-start gap-2.5 text-sm text-white/90"
+                                      >
+                                        <Check className="size-4 shrink-0 text-[var(--brand-primary-bright)] mt-0.5" />
+                                        <span>{item}</span>
+                                      </li>
+                                    ))}
+                                  </ul>
+                                </div>
+                              </div>
+
+                              <div className="mt-8 pt-6 border-t border-white/12">
+                                <MagneticButton className="w-full">
+                                  <Link
+                                    href={`/contact?service=${pkg.slug}`}
+                                    data-cursor="Select"
+                                    className={cn(
+                                      buttonVariants({ size: "lg" }),
+                                      "w-full h-12 rounded-xl bg-[var(--brand-primary)] hover:bg-[var(--brand-primary-hover)] text-white font-semibold shadow-[0_12px_30px_-8px_var(--brand-primary)]"
+                                    )}
+                                  >
+                                    Request Custom Scope
+                                    <ArrowRight className="size-4" />
+                                  </Link>
+                                </MagneticButton>
+                              </div>
+                            </div>
+                          </SpotlightCard>
+                        </article>
+                      </StaggerGridItem>
+                    ) : (
+                      <StaggerGridItem key={pkg.slug} className="h-full">
+                        <article className="flex h-full flex-col justify-between rounded-3xl border border-[var(--border)] bg-[var(--surface-white)] p-8 transition-[border-color,transform,box-shadow] duration-300 hover:-translate-y-0.5 hover:border-[var(--brand-primary)] hover:shadow-[0_22px_50px_-24px_rgba(138,55,81,0.3)]">
+                          <div className="space-y-5">
+                            <div className="flex items-center justify-between">
+                              <span className="font-mono text-xs uppercase tracking-widest text-[var(--brand-primary)] font-semibold">
+                                Growth Tier
+                              </span>
+                            </div>
+
+                            <div className="space-y-2">
+                              <h4 className="text-2xl font-bold text-[var(--ink-primary)]">
+                                {pkg.name}
+                              </h4>
+                              <p className="text-sm text-[var(--ink-muted)] leading-relaxed">
+                                {pkg.tagline}
+                              </p>
+                            </div>
+
+                            <p className="text-xs text-[var(--ink-secondary)] border-l-2 border-[var(--brand-primary)] pl-3 py-0.5">
+                              <span className="font-mono uppercase tracking-wider text-[var(--brand-primary)] font-semibold block mb-0.5">
+                                Ideal For
+                              </span>
+                              {pkg.idealFor}
+                            </p>
+
+                            <div className="space-y-3 pt-2 border-t border-[var(--border)]">
+                              <span className="block font-mono text-xs uppercase tracking-wider text-[var(--ink-primary)] font-semibold">
+                                What&apos;s Included
+                              </span>
+                              <ul className="space-y-2.5">
+                                {pkg.included.map((item) => (
+                                  <li
+                                    key={item}
+                                    className="flex items-start gap-2.5 text-sm text-[var(--ink-secondary)]"
+                                  >
+                                    <Check className="size-4 shrink-0 text-[var(--brand-primary)] mt-0.5" />
+                                    <span>{item}</span>
+                                  </li>
+                                ))}
+                              </ul>
+                            </div>
+                          </div>
+
+                          <div className="mt-8 pt-6 border-t border-[var(--border)]">
+                            <Link
+                              href={`/contact?service=${pkg.slug}`}
+                              data-cursor="Select"
+                              className={cn(
+                                buttonVariants({ size: "lg" }),
+                                "w-full h-12 rounded-xl bg-[var(--surface-black)] hover:bg-[var(--brand-primary)] text-white font-semibold transition-colors"
+                              )}
+                            >
+                              Request Custom Scope
+                              <ArrowRight className="size-4" />
+                            </Link>
+                          </div>
+                        </article>
+                      </StaggerGridItem>
                     )
                   )}
-                </div>
+                </StaggerGrid>
               </div>
             )}
           </motion.div>
         </AnimatePresence>
       </div>
-    </section>
+    </div>
   );
 }

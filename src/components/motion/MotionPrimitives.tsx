@@ -12,6 +12,9 @@ import {
 } from "framer-motion";
 import { Pause, Play } from "lucide-react";
 import { cn } from "@/lib/utils";
+import { DLS_DURATION, DLS_EASE, DLS_STAGGER, DLS_VIEWPORT } from "./tokens";
+import { useMotionEnvironment } from "./useMotionEnvironment";
+export { MagneticButton } from "./MagneticButton";
 
 /* ==========================================================================
    1. ScrollProgressBar — Thin top reading progress bar in Brand Burgundy
@@ -104,11 +107,12 @@ export function Reveal({
   children,
   className,
   delay = 0,
-  yOffset = 18,
+  yOffset,
   immediate = false,
   ...props
 }: RevealProps) {
-  const prefersReducedMotion = useReducedMotion();
+  const { prefersReducedMotion, travelY } = useMotionEnvironment();
+  const y = yOffset ?? travelY;
 
   if (prefersReducedMotion) {
     return <div className={className}>{children}</div>;
@@ -117,12 +121,12 @@ export function Reveal({
   if (immediate) {
     return (
       <motion.div
-        initial={{ opacity: 0, y: Math.min(yOffset, 12) }}
+        initial={{ opacity: 0, y: Math.min(y, 16) }}
         animate={{ opacity: 1, y: 0 }}
         transition={{
-          duration: 0.4,
+          duration: DLS_DURATION.reveal,
           delay,
-          ease: [0.22, 1, 0.36, 1],
+          ease: DLS_EASE,
         }}
         className={className}
         {...props}
@@ -134,13 +138,13 @@ export function Reveal({
 
   return (
     <motion.div
-      initial={{ opacity: 0, y: yOffset }}
+      initial={{ opacity: 0, y }}
       whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, amount: "some" }}
+      viewport={DLS_VIEWPORT}
       transition={{
-        duration: 0.5,
+        duration: DLS_DURATION.reveal,
         delay,
-        ease: [0.22, 1, 0.36, 1],
+        ease: DLS_EASE,
       }}
       className={className}
       {...props}
@@ -156,7 +160,7 @@ export function Reveal({
 export function StaggerContainer({
   children,
   className,
-  stagger = 0.08,
+  stagger = DLS_STAGGER,
 }: {
   children: React.ReactNode;
   className?: string;
@@ -172,7 +176,7 @@ export function StaggerContainer({
     <motion.div
       initial="hidden"
       whileInView="visible"
-      viewport={{ once: true, amount: "some" }}
+      viewport={DLS_VIEWPORT}
       variants={{
         hidden: {},
         visible: {
@@ -195,7 +199,7 @@ export function StaggerItem({
   children: React.ReactNode;
   className?: string;
 }) {
-  const prefersReducedMotion = useReducedMotion();
+  const { prefersReducedMotion, travelY } = useMotionEnvironment();
 
   if (prefersReducedMotion) {
     return <div className={className}>{children}</div>;
@@ -204,11 +208,11 @@ export function StaggerItem({
   return (
     <motion.div
       variants={{
-        hidden: { opacity: 0, y: 18 },
+        hidden: { opacity: 0, y: travelY },
         visible: {
           opacity: 1,
           y: 0,
-          transition: { duration: 0.5, ease: [0.22, 1, 0.36, 1] },
+          transition: { duration: DLS_DURATION.reveal, ease: DLS_EASE },
         },
       }}
       className={className}
@@ -230,14 +234,14 @@ export function SpotlightCard({
   className?: string;
   spotlightColor?: string;
 }) {
-  const prefersReducedMotion = useReducedMotion();
+  const { enablePointerFx } = useMotionEnvironment();
   const mouseX = useMotionValue(-300);
   const mouseY = useMotionValue(-300);
 
   const background = useMotionTemplate`radial-gradient(360px circle at ${mouseX}px ${mouseY}px, ${spotlightColor}, transparent 75%)`;
 
   function handleMouseMove(e: React.MouseEvent<HTMLDivElement>) {
-    if (prefersReducedMotion) return;
+    if (!enablePointerFx) return;
     const rect = e.currentTarget.getBoundingClientRect();
     mouseX.set(e.clientX - rect.left);
     mouseY.set(e.clientY - rect.top);
@@ -250,14 +254,14 @@ export function SpotlightCard({
 
   return (
     <div
-      onMouseMove={handleMouseMove}
-      onMouseLeave={handleMouseLeave}
+      onMouseMove={enablePointerFx ? handleMouseMove : undefined}
+      onMouseLeave={enablePointerFx ? handleMouseLeave : undefined}
       className={cn(
         "group relative overflow-hidden rounded-2xl border border-[var(--line-dark)] bg-[var(--surface-charcoal)] transition-colors duration-300 hover:border-[var(--brand-primary)]/70",
         className
       )}
     >
-      {!prefersReducedMotion && (
+      {enablePointerFx && (
         <motion.div
           aria-hidden="true"
           className="pointer-events-none absolute -inset-px rounded-2xl opacity-0 transition-opacity duration-300 group-hover:opacity-100"
@@ -281,7 +285,7 @@ export function TiltedCard({
   className?: string;
   maxTilt?: number;
 }) {
-  const prefersReducedMotion = useReducedMotion();
+  const { enablePointerFx } = useMotionEnvironment();
   const ref = useRef<HTMLDivElement>(null);
 
   const rotateX = useSpring(0, { stiffness: 260, damping: 24 });
@@ -289,7 +293,7 @@ export function TiltedCard({
   const scale = useSpring(1, { stiffness: 280, damping: 24 });
 
   function handleMouseMove(e: React.MouseEvent<HTMLDivElement>) {
-    if (prefersReducedMotion || !ref.current) return;
+    if (!enablePointerFx || !ref.current) return;
     const rect = ref.current.getBoundingClientRect();
     const px = (e.clientX - rect.left) / rect.width - 0.5;
     const py = (e.clientY - rect.top) / rect.height - 0.5;
@@ -304,71 +308,22 @@ export function TiltedCard({
     scale.set(1);
   }
 
+  if (!enablePointerFx) {
+    return <div className={cn("h-full", className)}>{children}</div>;
+  }
+
   return (
     <div style={{ perspective: 1000 }} className="h-full">
       <motion.div
         ref={ref}
         onMouseMove={handleMouseMove}
         onMouseLeave={handleMouseLeave}
-        style={
-          prefersReducedMotion
-            ? undefined
-            : { rotateX, rotateY, scale, transformStyle: "preserve-3d" }
-        }
+        style={{ rotateX, rotateY, scale, transformStyle: "preserve-3d" }}
         className={cn("h-full will-change-transform", className)}
       >
         {children}
       </motion.div>
     </div>
-  );
-}
-
-/* ==========================================================================
-   8. MagneticButton — Subtle cursor-following magnetic wrapper
-   ========================================================================== */
-export function MagneticButton({
-  children,
-  className,
-  strength = 0.22,
-}: {
-  children: React.ReactNode;
-  className?: string;
-  strength?: number;
-}) {
-  const prefersReducedMotion = useReducedMotion();
-  const x = useSpring(0, { stiffness: 260, damping: 20 });
-  const y = useSpring(0, { stiffness: 260, damping: 20 });
-
-  function handleMouseMove(e: React.MouseEvent<HTMLDivElement>) {
-    if (prefersReducedMotion) return;
-    const rect = e.currentTarget.getBoundingClientRect();
-    const dx = e.clientX - (rect.left + rect.width / 2);
-    const dy = e.clientY - (rect.top + rect.height / 2);
-    x.set(dx * strength);
-    y.set(dy * strength);
-  }
-
-  function handleMouseLeave() {
-    x.set(0);
-    y.set(0);
-  }
-
-  return (
-    <motion.div
-      onMouseMove={handleMouseMove}
-      onMouseLeave={handleMouseLeave}
-      style={prefersReducedMotion ? undefined : { x, y }}
-      className={cn(
-        "group/mag relative inline-block overflow-hidden rounded-xl",
-        className
-      )}
-    >
-      {children}
-      <span
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-white/22 to-transparent transition-transform duration-700 ease-out group-hover/mag:translate-x-full"
-      />
-    </motion.div>
   );
 }
 
@@ -384,6 +339,14 @@ export function InfiniteMarquee({ items }: { items: string[] }) {
       className="dls-marquee-wrapper relative border-t border-white/10 bg-[#0d0a0c] py-3.5"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 flex items-center gap-4">
+        <button
+          type="button"
+          onClick={() => setPaused((p) => !p)}
+          aria-label={paused ? "Play capability ticker" : "Pause capability ticker"}
+          className="shrink-0 inline-flex items-center justify-center size-7 rounded-full border border-white/15 bg-white/5 text-white/75 hover:bg-[var(--brand-primary)] hover:border-[var(--brand-primary)] hover:text-white transition-colors focus-visible:outline-2 focus-visible:outline-[var(--brand-primary-bright)] cursor-pointer"
+        >
+          {paused ? <Play className="size-3" /> : <Pause className="size-3" />}
+        </button>
         <div className="relative flex-1 overflow-hidden [mask-image:linear-gradient(to_right,transparent,black_8%,black_92%,transparent)]">
           <div className="dls-marquee-track flex w-max items-center gap-8">
             {[...items, ...items].map((item, idx) => (
@@ -400,14 +363,6 @@ export function InfiniteMarquee({ items }: { items: string[] }) {
             ))}
           </div>
         </div>
-        <button
-          type="button"
-          onClick={() => setPaused((p) => !p)}
-          aria-label={paused ? "Play capability ticker" : "Pause capability ticker"}
-          className="shrink-0 inline-flex items-center justify-center size-7 rounded-full border border-white/15 bg-white/5 text-white/75 hover:bg-[var(--brand-primary)] hover:border-[var(--brand-primary)] hover:text-white transition-colors focus-visible:outline-2 focus-visible:outline-[var(--brand-primary-bright)]"
-        >
-          {paused ? <Play className="size-3" /> : <Pause className="size-3" />}
-        </button>
       </div>
     </div>
   );
