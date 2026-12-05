@@ -7,6 +7,7 @@ import { buttonVariants } from "@/components/ui/button";
 import { MagneticButton, Reveal } from "@/components/motion/MotionPrimitives";
 import { InteractiveGridCanvas } from "@/components/motion/InteractiveGridCanvas";
 import { DecryptedText } from "@/components/motion/DecryptedText";
+import { Orbital3DCanvas } from "@/components/three/Orbital3DCanvas";
 import { cn } from "@/lib/utils";
 
 interface CtaBannerProps {
@@ -17,10 +18,10 @@ interface CtaBannerProps {
 }
 
 const ORBITAL_NODES = [
-  { label: "SEO Authority", icon: Search, pos: "top-2 left-0" },
-  { label: "Paid Growth", icon: TrendingUp, pos: "top-2 right-0" },
-  { label: "Modern Web", icon: Code2, pos: "bottom-2 left-0" },
-  { label: "Social Reach", icon: Megaphone, pos: "bottom-2 right-0" },
+  { label: "SEO Authority", icon: Search, pos: "top-1 left-0" },
+  { label: "Paid Growth", icon: TrendingUp, pos: "top-1 right-0" },
+  { label: "Modern Web", icon: Code2, pos: "bottom-1 left-0" },
+  { label: "Social Reach", icon: Megaphone, pos: "bottom-1 right-0" },
 ];
 
 export function CtaBanner({
@@ -75,35 +76,12 @@ export function CtaBanner({
                 </div>
               </div>
 
-              {/* Right Interactive Orbital Hub (Balances card visually) */}
+              {/* Right Interactive 3D WebGL Orbital Hub */}
               <div className="lg:col-span-5 hidden sm:flex items-center justify-center">
-                <div className="relative flex w-80 h-64 items-center justify-center">
-                  {/* Concentric Orbital Rings */}
-                  <motion.div
-                    aria-hidden="true"
-                    animate={prefersReducedMotion ? undefined : { rotate: 360 }}
-                    transition={{ duration: 28, repeat: Infinity, ease: "linear" }}
-                    className="absolute size-56 rounded-full border border-dashed border-white/20"
-                  />
-                  <motion.div
-                    aria-hidden="true"
-                    animate={prefersReducedMotion ? undefined : { rotate: -360 }}
-                    transition={{ duration: 20, repeat: Infinity, ease: "linear" }}
-                    className="absolute size-40 rounded-full border border-[var(--brand-primary-bright)]/45"
-                  />
-                  <div
-                    aria-hidden="true"
-                    className="absolute size-28 rounded-full bg-[var(--brand-primary)]/20 blur-xl"
-                  />
-
-                  {/* Center Monogram */}
-                  <div className="relative z-10 flex size-20 flex-col items-center justify-center rounded-2xl border border-[var(--brand-primary-bright)]/60 bg-[var(--surface-black)]/90 shadow-[0_0_32px_var(--brand-primary-glow)]">
-                    <span className="font-heading text-lg font-extrabold tracking-tight text-white">
-                      DLS
-                    </span>
-                    <span className="font-mono text-[10px] uppercase tracking-widest text-[var(--brand-sand)]">
-                      Growth
-                    </span>
+                <div className="relative flex w-80 h-68 items-center justify-center">
+                  {/* Live Three.js 3D Wireframe Globe + Tilted Burgundy Rings */}
+                  <div className="size-64">
+                    <Orbital3DCanvas />
                   </div>
 
                   {/* Floating Capability Chips */}

@@ -39,13 +39,14 @@ export function HomeProcessTimeline() {
 
         gsap.fromTo(
           cards,
-          { y: 24, opacity: 0.35 },
+          { y: 28, rotateX: 14, opacity: 0.3, transformOrigin: "top center" },
           {
             y: 0,
+            rotateX: 0,
             opacity: 1,
-            duration: 0.55,
+            duration: 0.65,
             stagger: 0.12,
-            ease: "power2.out",
+            ease: "power3.out",
             scrollTrigger: {
               trigger: containerRef.current,
               start: "top 80%",
@@ -86,7 +87,10 @@ export function HomeProcessTimeline() {
         />
       </div>
 
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+      <div
+        style={{ perspective: 1200 }}
+        className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6"
+      >
         {PROCESS_STEPS.map((item) => (
           <div
             key={item.step}

@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useEffect, useState } from "react";
-import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
+import { AnimatePresence, motion, useReducedMotion, useSpring } from "framer-motion";
 import {
   ArrowRight,
   BarChart3,
@@ -113,14 +113,41 @@ export function HeroShowcaseDeck() {
     setActiveIndex((prev) => (prev + 1) % SLIDES.length);
   };
 
+  const tiltX = useSpring(0, { stiffness: 220, damping: 24 });
+  const tiltY = useSpring(0, { stiffness: 220, damping: 24 });
+
+  function handleDeckMove(e: React.MouseEvent<HTMLDivElement>) {
+    if (prefersReducedMotion) return;
+    const rect = e.currentTarget.getBoundingClientRect();
+    const px = (e.clientX - rect.left) / rect.width - 0.5;
+    const py = (e.clientY - rect.top) / rect.height - 0.5;
+    tiltX.set(-py * 7);
+    tiltY.set(px * 7);
+  }
+
+  function handleDeckLeave() {
+    tiltX.set(0);
+    tiltY.set(0);
+    setPaused(false);
+  }
+
   return (
     <div
+      style={{ perspective: 1100 }}
       className="relative flex items-center gap-3 sm:gap-4"
       onMouseEnter={() => setPaused(true)}
-      onMouseLeave={() => setPaused(false)}
+      onMouseMove={handleDeckMove}
+      onMouseLeave={handleDeckLeave}
     >
-      {/* Main Interactive Showcase Card */}
-      <div className="relative flex-1 rounded-2xl border border-white/12 bg-gradient-to-br from-[#161115] via-[#0e0c0e] to-[#1a0d14] p-5 sm:p-7 shadow-[0_24px_80px_-20px_rgba(138,55,81,0.45)] overflow-hidden">
+      {/* Main Interactive 3D Showcase Card */}
+      <motion.div
+        style={
+          prefersReducedMotion
+            ? undefined
+            : { rotateX: tiltX, rotateY: tiltY, transformStyle: "preserve-3d" }
+        }
+        className="relative flex-1 rounded-2xl border border-white/12 bg-gradient-to-br from-[#161115] via-[#0e0c0e] to-[#1a0d14] p-5 sm:p-7 shadow-[0_24px_80px_-20px_rgba(138,55,81,0.45)] overflow-hidden will-change-transform"
+      >
         <AnimatedBorderBeam />
         {/* Top Burgundy Ambient Radial Glow */}
         <div
@@ -252,7 +279,7 @@ export function HeroShowcaseDeck() {
             </motion.div>
           </AnimatePresence>
         </div>
-      </div>
+      </motion.div>
 
       {/* Right-Edge Vertical Progress Dots (inspired by func.media video) */}
       <div

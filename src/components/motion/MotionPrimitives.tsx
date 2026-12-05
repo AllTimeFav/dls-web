@@ -270,12 +270,12 @@ export function SpotlightCard({
 }
 
 /* ==========================================================================
-   7. TiltedCard — React Bits style 3D spring-tilt interaction
+   7. TiltedCard — React Bits style 3D spring-tilt + specular glare layer
    ========================================================================== */
 export function TiltedCard({
   children,
   className,
-  maxTilt = 5,
+  maxTilt = 6,
 }: {
   children: React.ReactNode;
   className?: string;
@@ -287,25 +287,32 @@ export function TiltedCard({
   const rotateX = useSpring(0, { stiffness: 260, damping: 24 });
   const rotateY = useSpring(0, { stiffness: 260, damping: 24 });
   const scale = useSpring(1, { stiffness: 280, damping: 24 });
+  const glareX = useMotionValue(50);
+  const glareY = useMotionValue(50);
+  const glareBg = useMotionTemplate`radial-gradient(280px circle at ${glareX}% ${glareY}%, rgba(168, 69, 101, 0.14), transparent 70%)`;
 
   function handleMouseMove(e: React.MouseEvent<HTMLDivElement>) {
     if (prefersReducedMotion || !ref.current) return;
     const rect = ref.current.getBoundingClientRect();
-    const px = (e.clientX - rect.left) / rect.width - 0.5;
-    const py = (e.clientY - rect.top) / rect.height - 0.5;
-    rotateX.set(-py * maxTilt * 2);
-    rotateY.set(px * maxTilt * 2);
-    scale.set(1.012);
+    const rx = (e.clientX - rect.left) / rect.width;
+    const ry = (e.clientY - rect.top) / rect.height;
+    rotateX.set(-(ry - 0.5) * maxTilt * 2);
+    rotateY.set((rx - 0.5) * maxTilt * 2);
+    scale.set(1.015);
+    glareX.set(rx * 100);
+    glareY.set(ry * 100);
   }
 
   function handleMouseLeave() {
     rotateX.set(0);
     rotateY.set(0);
     scale.set(1);
+    glareX.set(50);
+    glareY.set(50);
   }
 
   return (
-    <div style={{ perspective: 1000 }} className="h-full">
+    <div style={{ perspective: 1100 }} className="h-full">
       <motion.div
         ref={ref}
         onMouseMove={handleMouseMove}
@@ -315,9 +322,16 @@ export function TiltedCard({
             ? undefined
             : { rotateX, rotateY, scale, transformStyle: "preserve-3d" }
         }
-        className={cn("h-full will-change-transform", className)}
+        className={cn("group/tilt relative h-full will-change-transform", className)}
       >
         {children}
+        {!prefersReducedMotion && (
+          <motion.div
+            aria-hidden="true"
+            style={{ background: glareBg }}
+            className="pointer-events-none absolute inset-0 rounded-2xl opacity-0 transition-opacity duration-300 group-hover/tilt:opacity-100"
+          />
+        )}
       </motion.div>
     </div>
   );

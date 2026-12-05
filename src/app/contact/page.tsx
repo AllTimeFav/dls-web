@@ -4,6 +4,7 @@ import { Sparkles } from "lucide-react";
 import { BlurText, Reveal } from "@/components/motion/MotionPrimitives";
 import { InteractiveGridCanvas } from "@/components/motion/InteractiveGridCanvas";
 import { DecryptedText } from "@/components/motion/DecryptedText";
+import { ParticleWave3D } from "@/components/three/ParticleWave3D";
 import { ContactForm } from "@/components/sections/ContactForm";
 import { ContactDirectCards } from "@/components/sections/ContactDirectCards";
 
@@ -21,6 +22,7 @@ export default function ContactPage() {
           =================================================================== */}
       <section className="relative overflow-hidden bg-[var(--surface-black)] text-white pt-32 pb-20 sm:pt-36 sm:pb-24">
         <InteractiveGridCanvas cellSize={56} beamCount={5} />
+        <ParticleWave3D />
         <div
           aria-hidden="true"
           className="pointer-events-none absolute -top-28 right-1/3 size-[420px] rounded-full bg-[var(--brand-primary)]/22 blur-[120px]"

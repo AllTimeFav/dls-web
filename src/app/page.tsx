@@ -20,6 +20,8 @@ import {
 } from "@/components/motion/MotionPrimitives";
 import { InteractiveGridCanvas } from "@/components/motion/InteractiveGridCanvas";
 import { DecryptedText } from "@/components/motion/DecryptedText";
+import { Hero3DScene } from "@/components/three/Hero3DScene";
+import { Interactive3DStage } from "@/components/three/Interactive3DStage";
 import { HeroShowcaseDeck } from "@/components/sections/HeroShowcaseDeck";
 import { HomeProcessTimeline } from "@/components/sections/HomeProcessTimeline";
 import { PillarIcon, ServiceIcon } from "@/components/shared/ServiceIcon";
@@ -33,8 +35,9 @@ export default function HomePage() {
           1. CINEMATIC DARK HERO (Inspired by func.media + React Bits)
           =================================================================== */}
       <section className="relative overflow-hidden bg-[var(--surface-black)] text-white pt-28 sm:pt-32">
-        {/* Mouse-following Interactive Grid & Burgundy Ambient Depth */}
+        {/* Mouse-following Interactive Grid + Real-Time Three.js 3D Depth Scene */}
         <InteractiveGridCanvas cellSize={56} beamCount={6} />
+        <Hero3DScene />
         <div
           aria-hidden="true"
           className="pointer-events-none absolute -top-36 left-1/4 size-[520px] rounded-full bg-[var(--brand-primary)]/22 blur-[120px]"
@@ -177,7 +180,7 @@ export default function HomePage() {
                     data-cursor="Explore"
                     className="group flex h-full flex-col justify-between rounded-2xl border border-[var(--border)] bg-[var(--surface-white)] p-7 transition-all duration-300 hover:border-[var(--brand-primary)] hover:shadow-[0_20px_50px_-24px_rgba(138,55,81,0.35)]"
                   >
-                    <div className="space-y-5">
+                    <div className="space-y-5" style={{ transform: "translateZ(18px)" }}>
                       <div className="flex items-center justify-between gap-3">
                         <div className="inline-flex size-12 items-center justify-center rounded-xl bg-[var(--brand-tint)] text-[var(--brand-primary)] transition-colors duration-300 group-hover:bg-[var(--brand-primary)] group-hover:text-white">
                           <ServiceIcon name={service.icon} className="size-5" />
@@ -200,7 +203,10 @@ export default function HomePage() {
                       </div>
                     </div>
 
-                    <div className="mt-7 pt-4 border-t border-[var(--border)] flex items-center justify-between text-sm font-semibold text-[var(--ink-primary)] group-hover:text-[var(--brand-primary)] transition-colors">
+                    <div
+                      style={{ transform: "translateZ(12px)" }}
+                      className="mt-7 pt-4 border-t border-[var(--border)] flex items-center justify-between text-sm font-semibold text-[var(--ink-primary)] group-hover:text-[var(--brand-primary)] transition-colors"
+                    >
                       <span>Explore Scope</span>
                       <ArrowUpRight className="size-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
                     </div>
@@ -211,6 +217,11 @@ export default function HomePage() {
           </StaggerContainer>
         </div>
       </section>
+
+      {/* ===================================================================
+          2.5 INTERACTIVE 3D CAPABILITY LAB (WebGL Three.js Sculpture)
+          =================================================================== */}
+      <Interactive3DStage />
 
       {/* ===================================================================
           3. WHY CHOOSE US — High-Contrast Jet Black Spotlight Grid

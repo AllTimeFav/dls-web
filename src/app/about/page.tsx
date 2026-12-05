@@ -15,6 +15,7 @@ import { InteractiveGridCanvas } from "@/components/motion/InteractiveGridCanvas
 import { AnimatedBorderBeam } from "@/components/motion/AnimatedBorderBeam";
 import { DecryptedText } from "@/components/motion/DecryptedText";
 import { GsapKineticStatement } from "@/components/motion/GsapKineticStatement";
+import { ParticleWave3D } from "@/components/three/ParticleWave3D";
 import { PillarIcon } from "@/components/shared/ServiceIcon";
 import { CtaBanner } from "@/components/shared/CtaBanner";
 import { cn } from "@/lib/utils";
@@ -32,6 +33,7 @@ export default function AboutPage() {
           =================================================================== */}
       <section className="relative overflow-hidden bg-[var(--surface-black)] text-white pt-32 pb-20 sm:pt-36 sm:pb-24">
         <InteractiveGridCanvas cellSize={56} beamCount={5} />
+        <ParticleWave3D />
         <div
           aria-hidden="true"
           className="pointer-events-none absolute -top-28 right-1/4 size-[440px] rounded-full bg-[var(--brand-primary)]/22 blur-[120px]"
