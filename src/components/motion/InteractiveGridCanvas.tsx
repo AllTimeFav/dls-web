@@ -7,6 +7,7 @@ interface InteractiveGridCanvasProps {
   className?: string;
   cellSize?: number;
   beamCount?: number;
+  showAurora?: boolean;
 }
 
 interface GridBeam {
@@ -39,6 +40,7 @@ export function InteractiveGridCanvas({
   className,
   cellSize = 56,
   beamCount = 5,
+  showAurora = false,
 }: InteractiveGridCanvasProps) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
 
@@ -146,8 +148,8 @@ export function InteractiveGridCanvas({
       const cols = Math.ceil(width / cellSize);
       const rows = Math.ceil(height / cellSize);
 
-      // 1. Mouse-following radial burgundy aurora
-      if (pointer.strength > 0.01) {
+      // 1. Optional mouse-following radial burgundy aurora (disabled by default for solid flat heroes)
+      if (showAurora && pointer.strength > 0.01) {
         const aurora = ctx.createRadialGradient(
           pointer.x,
           pointer.y,
@@ -326,7 +328,7 @@ export function InteractiveGridCanvas({
       window.removeEventListener("pointermove", handlePointerMove);
       if (rafId) window.cancelAnimationFrame(rafId);
     };
-  }, [cellSize, beamCount]);
+  }, [cellSize, beamCount, showAurora]);
 
   return (
     <canvas

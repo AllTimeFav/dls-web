@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowRight, ArrowUpRight, Sparkles } from "lucide-react";
+import { ArrowDown, ArrowRight, ArrowUpRight } from "lucide-react";
 import {
   MARQUEE_ITEMS,
   SERVICES,
@@ -20,7 +20,7 @@ import {
 } from "@/components/motion/MotionPrimitives";
 import { InteractiveGridCanvas } from "@/components/motion/InteractiveGridCanvas";
 import { DecryptedText } from "@/components/motion/DecryptedText";
-import { HeroShowcaseDeck } from "@/components/sections/HeroShowcaseDeck";
+import { HeroCapabilityIndex } from "@/components/sections/HeroCapabilityIndex";
 import { HomeProcessTimeline } from "@/components/sections/HomeProcessTimeline";
 import { PillarIcon, ServiceIcon } from "@/components/shared/ServiceIcon";
 import { CtaBanner } from "@/components/shared/CtaBanner";
@@ -30,56 +30,64 @@ export default function HomePage() {
   return (
     <>
       {/* ===================================================================
-          1. CINEMATIC DARK HERO (Inspired by func.media + React Bits)
+          1. FULL-HEIGHT EDITORIAL ARCHITECTURAL HERO (Zero Gradients)
           =================================================================== */}
-      <section className="relative overflow-hidden bg-[var(--surface-black)] text-white pt-28 sm:pt-32">
-        {/* Mouse-following Interactive Grid & Burgundy Ambient Depth */}
-        <InteractiveGridCanvas cellSize={56} beamCount={6} />
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute -top-36 left-1/4 size-[520px] rounded-full bg-[var(--brand-primary)]/22 blur-[120px]"
-        />
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute bottom-0 right-0 size-[420px] rounded-full bg-[var(--brand-deep)]/80 blur-[110px]"
-        />
+      <section className="relative min-h-[100svh] flex flex-col justify-between overflow-hidden bg-[var(--surface-black)] text-white pt-24 sm:pt-28">
+        {/* Solid Black Canvas + Interactive Architectural Grid (No Gradients) */}
+        <InteractiveGridCanvas cellSize={56} beamCount={6} showAurora={false} />
 
-        <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 pb-16 sm:pb-20">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-10 items-center">
-            {/* Left Copy Column */}
-            <div className="lg:col-span-6 space-y-7">
-              <Reveal immediate yOffset={10}>
-                <div className="inline-flex items-center gap-2.5 rounded-full border border-[var(--brand-primary)]/45 bg-[var(--brand-deep)]/65 px-4 py-1.5 text-xs font-medium tracking-wider uppercase text-white">
-                  <Sparkles className="size-3.5 text-[var(--brand-primary-bright)]" />
-                  <DecryptedText text={SITE_INFO.tagline} />
-                </div>
-              </Reveal>
+        <div className="relative z-10 mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8 flex-1 flex flex-col justify-between py-10 sm:py-14 lg:py-16">
+          {/* Top Editorial Metadata Rail */}
+          <Reveal immediate yOffset={8}>
+            <div className="flex flex-wrap items-center justify-between gap-4 pb-6 border-b border-white/12">
+              <div className="inline-flex items-center gap-2.5 text-xs font-mono uppercase tracking-[0.18em] text-white/85">
+                <span className="size-2 rounded-full bg-[var(--brand-primary)]" />
+                <DecryptedText text={SITE_INFO.tagline} />
+              </div>
 
-              <h1 className="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-[1.06] text-white">
-                <BlurText
-                  text="Creativity Backed by Logic."
-                  highlightWords={["Logic"]}
-                  highlightClassName="text-[var(--brand-primary-bright)] underline decoration-[var(--brand-primary-bright)]/70 decoration-4 underline-offset-8"
-                />
-              </h1>
+              <div className="hidden sm:flex items-center gap-6 font-mono text-xs uppercase tracking-[0.14em] text-[var(--ink-on-dark-muted)]">
+                <span>{SITE_INFO.location}</span>
+                <span className="text-white/20">/</span>
+                <span className="text-white">06 Core Capabilities</span>
+              </div>
+            </div>
+          </Reveal>
 
+          {/* Center Monumental Display Typography */}
+          <div className="py-10 sm:py-14 lg:py-16 space-y-4">
+            <h1 className="text-5xl sm:text-7xl lg:text-[84px] xl:text-[94px] font-extrabold tracking-[-0.04em] leading-[0.96] text-white">
+              <span className="block">
+                <BlurText text="Creativity" />
+              </span>
+              <span className="mt-2 sm:mt-3 flex flex-wrap items-baseline gap-x-4 gap-y-3">
+                <BlurText text="Backed by" delay={0.08} />
+                <span className="inline-block rounded-xl bg-[var(--brand-primary)] px-4 sm:px-6 py-1 sm:py-1.5 text-white shadow-[0_14px_36px_-10px_var(--brand-primary)]">
+                  <BlurText text="Logic." delay={0.16} />
+                </span>
+              </span>
+            </h1>
+          </div>
+
+          {/* Bottom Asymmetric Split: Narrative + CTAs | Interactive Discipline Index */}
+          <div className="pt-8 border-t border-white/12 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-end">
+            <div className="lg:col-span-5 space-y-6">
               <Reveal immediate delay={0.14}>
-                <p className="text-base sm:text-lg text-[var(--ink-on-dark-muted)] leading-relaxed max-w-xl">
+                <p className="text-base sm:text-lg text-[var(--ink-on-dark-muted)] leading-relaxed">
                   Strategic marketing, impactful content, and modern digital
                   experiences engineered to help your business attract, engage,
                   and convert with clarity.
                 </p>
               </Reveal>
 
-              <Reveal immediate delay={0.22}>
-                <div className="flex flex-wrap items-center gap-4 pt-1">
+              <Reveal immediate delay={0.2}>
+                <div className="flex flex-wrap items-center gap-4">
                   <MagneticButton>
                     <Link
                       href="/contact"
                       data-cursor="Start"
                       className={cn(
                         buttonVariants({ size: "lg" }),
-                        "h-12 px-7 rounded-xl bg-[var(--brand-primary)] hover:bg-[var(--brand-primary-hover)] text-white font-semibold shadow-[0_12px_32px_-8px_var(--brand-primary)] transition-all"
+                        "h-12 px-7 rounded-xl bg-[var(--brand-primary)] hover:bg-[var(--brand-primary-hover)] text-white font-semibold transition-colors"
                       )}
                     >
                       Start a Project
@@ -92,49 +100,28 @@ export default function HomePage() {
                     data-cursor="Explore"
                     className={cn(
                       buttonVariants({ variant: "outline", size: "lg" }),
-                      "h-12 px-6 rounded-xl border-white/20 bg-white/5 text-white hover:bg-white hover:text-[var(--ink-primary)] font-medium transition-all"
+                      "h-12 px-6 rounded-xl border-white/25 bg-transparent text-white hover:bg-white hover:text-[var(--ink-primary)] font-medium transition-colors"
                     )}
                   >
-                    Explore Our Services
+                    Explore Services
                   </Link>
                 </div>
               </Reveal>
 
-              {/* Micro Credibility Strip */}
-              <Reveal immediate delay={0.28}>
-                <div className="pt-4 border-t border-white/10 grid grid-cols-3 gap-4 max-w-lg">
-                  <div>
-                    <div className="font-mono text-lg sm:text-xl font-bold text-white">
-                      06
-                    </div>
-                    <div className="text-xs text-[var(--ink-on-dark-muted)]">
-                      Core Capabilities
-                    </div>
-                  </div>
-                  <div>
-                    <div className="font-mono text-lg sm:text-xl font-bold text-white">
-                      100%
-                    </div>
-                    <div className="text-xs text-[var(--ink-on-dark-muted)]">
-                      Accountable Scope
-                    </div>
-                  </div>
-                  <div>
-                    <div className="font-mono text-lg sm:text-xl font-bold text-[var(--brand-primary-bright)]">
-                      4-Step
-                    </div>
-                    <div className="text-xs text-[var(--ink-on-dark-muted)]">
-                      Structured Delivery
-                    </div>
-                  </div>
-                </div>
+              <Reveal immediate delay={0.26}>
+                <a
+                  href="#expertise"
+                  className="inline-flex items-center gap-2 pt-2 font-mono text-xs uppercase tracking-[0.16em] text-white/60 hover:text-white transition-colors"
+                >
+                  <ArrowDown className="size-3.5 text-[var(--brand-primary-bright)]" />
+                  Scroll to explore capabilities
+                </a>
               </Reveal>
             </div>
 
-            {/* Right Interactive Showcase Deck */}
-            <div className="lg:col-span-6">
-              <Reveal immediate delay={0.14} yOffset={16}>
-                <HeroShowcaseDeck />
+            <div className="lg:col-span-7">
+              <Reveal immediate delay={0.18} yOffset={14}>
+                <HeroCapabilityIndex />
               </Reveal>
             </div>
           </div>
@@ -147,7 +134,7 @@ export default function HomePage() {
       {/* ===================================================================
           2. SERVICES BUILT FOR GROWTH — Crisp White Bento Grid
           =================================================================== */}
-      <section className="relative bg-[var(--surface-white)] py-20 sm:py-24">
+      <section id="expertise" className="relative bg-[var(--surface-white)] py-20 sm:py-24 scroll-mt-16">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <Reveal>
             <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12 pb-8 border-b border-[var(--border)]">

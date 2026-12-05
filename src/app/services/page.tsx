@@ -38,12 +38,8 @@ export default function ServicesPage() {
       {/* ===================================================================
           1. SERVICES DARK EDITORIAL HERO (Replaces Pricing — Zero Prices)
           =================================================================== */}
-      <section className="relative overflow-hidden bg-[var(--surface-black)] text-white pt-32 pb-20 sm:pt-36 sm:pb-24">
-        <InteractiveGridCanvas cellSize={56} beamCount={5} />
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute -top-28 left-1/3 size-[460px] rounded-full bg-[var(--brand-primary)]/24 blur-[120px]"
-        />
+      <section className="relative overflow-hidden bg-[var(--surface-black)] text-white pt-36 pb-24 sm:pt-44 sm:pb-28">
+        <InteractiveGridCanvas cellSize={56} beamCount={5} showAurora={false} />
 
         <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="max-w-3xl mx-auto text-center space-y-6">
