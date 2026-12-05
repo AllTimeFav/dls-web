@@ -536,10 +536,7 @@ export function Interactive3DStage() {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
           {/* Left 3D WebGL Viewport */}
           <div className="lg:col-span-7">
-            <div
-              data-cursor="Drag 3D"
-              className="relative h-[380px] sm:h-[450px] rounded-3xl border border-white/12 bg-gradient-to-br from-[#140e12] via-[#0a0a0b] to-[#1d0d15] overflow-hidden shadow-[0_28px_80px_-24px_rgba(138,55,81,0.55)]"
-            >
+            <div className="relative h-[380px] sm:h-[450px] rounded-3xl border border-white/12 bg-gradient-to-br from-[#140e12] via-[#0a0a0b] to-[#1d0d15] overflow-hidden shadow-[0_28px_80px_-24px_rgba(138,55,81,0.55)]">
               <AnimatedBorderBeam />
 
               {/* Top Overlay HUD Controls */}
@@ -589,7 +586,7 @@ export function Interactive3DStage() {
 
               {/* WebGL Canvas Container */}
               {webglReady ? (
-                <div ref={viewportRef} className="h-full w-full" />
+                <div ref={viewportRef} data-cursor="Drag 3D" className="h-full w-full" />
               ) : (
                 <div className="flex h-full w-full items-center justify-center text-sm text-[var(--ink-on-dark-muted)]">
                   Interactive 3D view requires WebGL support.
