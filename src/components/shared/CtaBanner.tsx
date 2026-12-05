@@ -17,10 +17,10 @@ interface CtaBannerProps {
 }
 
 const ORBITAL_NODES = [
-  { label: "SEO Authority", icon: Search, pos: "top-4 left-6" },
-  { label: "Paid Growth", icon: TrendingUp, pos: "top-6 right-4" },
-  { label: "Modern Web", icon: Code2, pos: "bottom-5 left-4" },
-  { label: "Social Reach", icon: Megaphone, pos: "bottom-4 right-6" },
+  { label: "SEO Authority", icon: Search, pos: "top-2 left-0" },
+  { label: "Paid Growth", icon: TrendingUp, pos: "top-2 right-0" },
+  { label: "Modern Web", icon: Code2, pos: "bottom-2 left-0" },
+  { label: "Social Reach", icon: Megaphone, pos: "bottom-2 right-0" },
 ];
 
 export function CtaBanner({
@@ -77,23 +77,23 @@ export function CtaBanner({
 
               {/* Right Interactive Orbital Hub (Balances card visually) */}
               <div className="lg:col-span-5 hidden sm:flex items-center justify-center">
-                <div className="relative flex size-64 items-center justify-center">
+                <div className="relative flex w-80 h-64 items-center justify-center">
                   {/* Concentric Orbital Rings */}
                   <motion.div
                     aria-hidden="true"
                     animate={prefersReducedMotion ? undefined : { rotate: 360 }}
                     transition={{ duration: 28, repeat: Infinity, ease: "linear" }}
-                    className="absolute inset-0 rounded-full border border-dashed border-white/20"
+                    className="absolute size-56 rounded-full border border-dashed border-white/20"
                   />
                   <motion.div
                     aria-hidden="true"
                     animate={prefersReducedMotion ? undefined : { rotate: -360 }}
                     transition={{ duration: 20, repeat: Infinity, ease: "linear" }}
-                    className="absolute inset-7 rounded-full border border-[var(--brand-primary-bright)]/45"
+                    className="absolute size-40 rounded-full border border-[var(--brand-primary-bright)]/45"
                   />
                   <div
                     aria-hidden="true"
-                    className="absolute inset-16 rounded-full bg-[var(--brand-primary)]/20 blur-xl"
+                    className="absolute size-28 rounded-full bg-[var(--brand-primary)]/20 blur-xl"
                   />
 
                   {/* Center Monogram */}

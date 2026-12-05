@@ -61,21 +61,21 @@ export function ServicesExplorer() {
                       key={tab.value}
                       value={tab.value}
                       className={cn(
-                        "relative z-10 px-4 py-1.5 rounded-lg text-xs sm:text-sm font-medium transition-colors duration-200 cursor-pointer",
-                        "data-active:bg-transparent data-active:shadow-none",
+                        "relative z-10 px-4 py-1.5 rounded-lg text-xs sm:text-sm font-medium transition-colors duration-200 cursor-pointer border-0",
+                        "!bg-transparent data-active:!bg-transparent data-active:shadow-none",
                         active
-                          ? "text-white data-active:text-white"
-                          : "text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]"
+                          ? "!text-white data-active:!text-white"
+                          : "!text-[var(--ink-secondary)] hover:!text-[var(--ink-primary)]"
                       )}
                     >
                       {active && (
                         <motion.span
                           layoutId="services-tab-pill"
                           transition={{ type: "spring", stiffness: 400, damping: 32 }}
-                          className="absolute inset-0 -z-10 rounded-lg bg-[var(--brand-primary)] shadow-xs"
+                          className="absolute inset-0 z-0 rounded-lg bg-[var(--brand-primary)] shadow-xs"
                         />
                       )}
-                      {tab.label}
+                      <span className="relative z-10">{tab.label}</span>
                     </TabsTrigger>
                   );
                 })}
