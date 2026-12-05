@@ -53,25 +53,7 @@ export function BlurText({
   highlightWords = [],
   highlightClassName = "text-[var(--brand-primary-bright)]",
 }: BlurTextProps) {
-  const prefersReducedMotion = useReducedMotion();
   const words = text.split(" ");
-
-  if (prefersReducedMotion) {
-    return (
-      <span className={className}>
-        {words.map((word, idx) => {
-          const clean = word.replace(/[.,!?]/g, "");
-          const isHighlight = highlightWords.includes(clean);
-          return (
-            <span key={`${word}-${idx}`} className={isHighlight ? highlightClassName : undefined}>
-              {word}
-              {idx < words.length - 1 ? " " : ""}
-            </span>
-          );
-        })}
-      </span>
-    );
-  }
 
   return (
     <span className={cn("inline-flex flex-wrap gap-x-[0.26em]", className)}>
@@ -79,19 +61,16 @@ export function BlurText({
         const clean = word.replace(/[.,!?]/g, "");
         const isHighlight = highlightWords.includes(clean);
         return (
-          <motion.span
+          <span
             key={`${word}-${idx}`}
-            initial={{ opacity: 0, filter: "blur(10px)", y: 14 }}
-            animate={{ opacity: 1, filter: "blur(0px)", y: 0 }}
-            transition={{
-              duration: 0.55,
-              delay: delay + idx * stagger,
-              ease: [0.22, 1, 0.36, 1],
-            }}
-            className={cn("inline-block will-change-transform", isHighlight && highlightClassName)}
+            style={{ animationDelay: `${Math.round((delay + idx * stagger) * 1000)}ms` }}
+            className={cn(
+              "dls-blur-word inline-block will-change-transform",
+              isHighlight && highlightClassName
+            )}
           >
             {word}
-          </motion.span>
+          </span>
         );
       })}
     </span>
@@ -137,7 +116,7 @@ export function Reveal({
     <motion.div
       initial={{ opacity: 0, y: yOffset }}
       whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, amount: 0.12 }}
+      viewport={{ once: true, amount: "some" }}
       transition={{
         duration: 0.55,
         delay,
@@ -173,7 +152,7 @@ export function StaggerContainer({
     <motion.div
       initial="hidden"
       whileInView="visible"
-      viewport={{ once: true, amount: 0.1 }}
+      viewport={{ once: true, amount: "some" }}
       variants={{
         hidden: {},
         visible: {

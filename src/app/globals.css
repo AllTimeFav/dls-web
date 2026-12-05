@@ -176,6 +176,19 @@
   }
 }
 
+@keyframes dls-blur-reveal {
+  0% {
+    opacity: 0;
+    filter: blur(8px);
+    transform: translate3d(0, 12px, 0);
+  }
+  100% {
+    opacity: 1;
+    filter: blur(0);
+    transform: translate3d(0, 0, 0);
+  }
+}
+
 .dls-shiny-text {
   background: linear-gradient(
     110deg,
@@ -192,6 +205,10 @@
 }
 
 @media (prefers-reduced-motion: no-preference) {
+  .dls-blur-word {
+    animation: dls-blur-reveal 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
   .dls-shiny-text {
     animation: dls-shine 5.5s linear infinite;
   }
