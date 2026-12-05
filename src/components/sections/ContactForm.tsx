@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useEffect, useRef, useState } from "react";
+import React, { useRef, useState } from "react";
 import { useSearchParams } from "next/navigation";
 import { motion } from "framer-motion";
 import { AlertCircle, ArrowRight, CheckCircle2, RotateCcw } from "lucide-react";
@@ -36,7 +36,8 @@ export function ContactForm() {
   const [fullName, setFullName] = useState("");
   const [email, setEmail] = useState("");
   const [company, setCompany] = useState("");
-  const [service, setService] = useState(matchedOption?.value ?? "");
+  const [serviceOverride, setServiceOverride] = useState<string | null>(null);
+  const service = serviceOverride ?? matchedOption?.value ?? "";
   const [details, setDetails] = useState("");
 
   const [touched, setTouched] = useState<Record<string, boolean>>({});
@@ -47,12 +48,6 @@ export function ContactForm() {
   const fullNameRef = useRef<HTMLInputElement>(null);
   const emailRef = useRef<HTMLInputElement>(null);
   const detailsRef = useRef<HTMLTextAreaElement>(null);
-
-  useEffect(() => {
-    if (matchedOption?.value) {
-      setService(matchedOption.value);
-    }
-  }, [matchedOption?.value]);
 
   function validateField(name: keyof FormErrors, value: string): string | undefined {
     const trimmed = value.trim();
@@ -307,7 +302,7 @@ export function ContactForm() {
             value={service}
             onValueChange={(val: string | null) => {
               const next = val ?? "";
-              setService(next);
+              setServiceOverride(next);
               setTouched((prev) => ({ ...prev, service: true }));
               setErrors((prev) => ({
                 ...prev,
