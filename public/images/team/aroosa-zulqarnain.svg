@@ -1,0 +1,109 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 320" width="320" height="320" fill="none">
+  <defs>
+    <radialGradient id="az-bg" cx="50%" cy="38%" r="65%">
+      <stop offset="0%" stop-color="#311522" />
+      <stop offset="60%" stop-color="#190e14" />
+      <stop offset="100%" stop-color="#0f090c" />
+    </radialGradient>
+    <radialGradient id="az-halo" cx="50%" cy="44%" r="42%">
+      <stop offset="0%" stop-color="#a84565" stop-opacity="0.28" />
+      <stop offset="100%" stop-color="#a84565" stop-opacity="0" />
+    </radialGradient>
+    <linearGradient id="az-skin" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#f3c6a9" />
+      <stop offset="100%" stop-color="#e2aa87" />
+    </linearGradient>
+    <linearGradient id="az-hair" x1="20%" y1="0%" x2="80%" y2="100%">
+      <stop offset="0%" stop-color="#271c22" />
+      <stop offset="60%" stop-color="#181014" />
+      <stop offset="100%" stop-color="#100a0d" />
+    </linearGradient>
+    <linearGradient id="az-jacket" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#7c2d48" />
+      <stop offset="100%" stop-color="#48182a" />
+    </linearGradient>
+  </defs>
+
+  <!-- Studio Backdrop -->
+  <rect width="320" height="320" fill="url(#az-bg)" />
+  <circle cx="160" cy="145" r="128" fill="url(#az-halo)" />
+  <circle cx="160" cy="150" r="108" stroke="#d3b0a5" stroke-opacity="0.1" stroke-width="1" />
+
+  <!-- Half-Up Top Knot & Flowing Back Hair (No Hijab) -->
+  <ellipse cx="160" cy="54" rx="22" ry="15" fill="url(#az-hair)" />
+  <path
+    d="M90 144 C86 92 118 62 160 62 C202 62 234 92 230 144 C236 196 238 238 220 264 C198 272 122 272 100 264 C82 238 84 196 90 144 Z"
+    fill="url(#az-hair)"
+  />
+
+  <!-- Burgundy Structured Jacket -->
+  <path
+    d="M52 320 C56 264 94 244 160 244 C226 244 264 264 268 320 Z"
+    fill="url(#az-jacket)"
+  />
+  <path
+    d="M132 245 L160 296 L188 245 C178 242 170 242 160 242 C150 242 142 242 132 245 Z"
+    fill="#140f12"
+  />
+  <path d="M130 246 L154 314 L118 314 L108 274 Z" fill="#632238" />
+  <path d="M190 246 L166 314 L202 314 L212 274 Z" fill="#632238" />
+
+  <!-- Neck & Chin Shadow -->
+  <path
+    d="M141 196 L141 246 C141 258 179 258 179 246 L179 196 Z"
+    fill="url(#az-skin)"
+  />
+  <path
+    d="M141 200 C147 215 173 215 179 200 L179 216 C170 223 150 223 141 216 Z"
+    fill="#cc916f"
+    opacity="0.45"
+  />
+
+  <!-- Ears & Minimalist Silver Hoops -->
+  <ellipse cx="109" cy="156" rx="8" ry="13" fill="#e5af8e" />
+  <ellipse cx="211" cy="156" rx="8" ry="13" fill="#e5af8e" />
+  <circle cx="107" cy="171" r="6" stroke="#d8d4da" stroke-width="2" />
+  <circle cx="213" cy="171" r="6" stroke="#d8d4da" stroke-width="2" />
+
+  <!-- Face -->
+  <path
+    d="M111 144 C111 96 209 96 209 144 C209 186 188 212 160 212 C132 212 111 186 111 144 Z"
+    fill="url(#az-skin)"
+  />
+
+  <!-- Cheek Blush -->
+  <ellipse cx="128" cy="166" rx="11" ry="6" fill="#df7c86" opacity="0.34" />
+  <ellipse cx="192" cy="166" rx="11" ry="6" fill="#df7c86" opacity="0.34" />
+
+  <!-- Eyebrows -->
+  <path d="M124 131 Q137 124 149 130" stroke="#24171b" stroke-width="3" stroke-linecap="round" />
+  <path d="M171 130 Q183 124 196 131" stroke="#24171b" stroke-width="3" stroke-linecap="round" />
+
+  <!-- Expressive Eyes -->
+  <ellipse cx="137" cy="148" rx="9" ry="7.6" fill="#ffffff" />
+  <ellipse cx="183" cy="148" rx="9" ry="7.6" fill="#ffffff" />
+  <circle cx="138" cy="148" r="5.2" fill="#2c1b21" />
+  <circle cx="182" cy="148" r="5.2" fill="#2c1b21" />
+  <circle cx="138" cy="148" r="2.6" fill="#120b0d" />
+  <circle cx="182" cy="148" r="2.6" fill="#120b0d" />
+  <circle cx="140" cy="145.5" r="1.8" fill="#ffffff" />
+  <circle cx="184" cy="145.5" r="1.8" fill="#ffffff" />
+  <path d="M126 146 Q137 137 148 146" stroke="#180f12" stroke-width="2.5" stroke-linecap="round" />
+  <path d="M172 146 Q183 137 194 146" stroke="#180f12" stroke-width="2.5" stroke-linecap="round" />
+
+  <!-- Nose -->
+  <path d="M159 152 Q164 162 157 166" stroke="#cb8f6d" stroke-width="2.2" stroke-linecap="round" />
+
+  <!-- Friendly Creative Smile -->
+  <path d="M144 177 Q160 191 176 177" fill="#ffffff" stroke="#a64f5b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+  <path d="M148 183 Q160 192 172 183" stroke="#b65d68" stroke-width="1.8" stroke-linecap="round" />
+
+  <!-- Face-Framing Wisps & Sleek Crown -->
+  <path
+    d="M107 148 C104 102 128 70 160 70 C192 70 216 102 213 148 C206 116 186 98 160 96 C134 98 114 116 107 148 Z"
+    fill="url(#az-hair)"
+  />
+  <path d="M114 116 C106 134 104 156 108 176" stroke="#1d1317" stroke-width="5" stroke-linecap="round" />
+  <path d="M206 116 C214 134 216 156 212 176" stroke="#1d1317" stroke-width="5" stroke-linecap="round" />
+  <path d="M144 52 Q160 45 176 52" stroke="#453139" stroke-width="2.5" stroke-linecap="round" opacity="0.6" />
+</svg>

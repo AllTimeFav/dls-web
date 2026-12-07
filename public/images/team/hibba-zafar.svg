@@ -1,0 +1,108 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 320" width="320" height="320" fill="none">
+  <defs>
+    <radialGradient id="hz-bg" cx="50%" cy="38%" r="65%">
+      <stop offset="0%" stop-color="#311522" />
+      <stop offset="60%" stop-color="#190e14" />
+      <stop offset="100%" stop-color="#0f090c" />
+    </radialGradient>
+    <radialGradient id="hz-halo" cx="50%" cy="44%" r="42%">
+      <stop offset="0%" stop-color="#a84565" stop-opacity="0.3" />
+      <stop offset="100%" stop-color="#a84565" stop-opacity="0" />
+    </radialGradient>
+    <linearGradient id="hz-skin" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#f4c8ac" />
+      <stop offset="100%" stop-color="#e3ab89" />
+    </linearGradient>
+    <linearGradient id="hz-hijab" x1="15%" y1="0%" x2="85%" y2="100%">
+      <stop offset="0%" stop-color="#a84565" />
+      <stop offset="55%" stop-color="#85314d" />
+      <stop offset="100%" stop-color="#581d32" />
+    </linearGradient>
+    <linearGradient id="hz-hijab-drape" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#b95676" />
+      <stop offset="100%" stop-color="#6e263f" />
+    </linearGradient>
+  </defs>
+
+  <!-- Studio Backdrop -->
+  <rect width="320" height="320" fill="url(#hz-bg)" />
+  <circle cx="160" cy="145" r="128" fill="url(#hz-halo)" />
+  <circle cx="160" cy="150" r="108" stroke="#d3b0a5" stroke-opacity="0.1" stroke-width="1" />
+
+  <!-- Outer Dusty-Rose / Burgundy Hijab Silhouette -->
+  <path
+    d="M90 156 C86 92 120 60 160 60 C200 60 234 92 230 156 C232 204 238 242 228 282 C202 296 118 296 92 282 C82 242 88 204 90 156 Z"
+    fill="url(#hz-hijab)"
+  />
+
+  <!-- Dark Charcoal Mock-Neck Sweater Shoulders -->
+  <path
+    d="M52 320 C56 266 92 246 160 246 C228 246 264 266 268 320 Z"
+    fill="#211b20"
+  />
+
+  <!-- Soft Cream Undercap Framing -->
+  <path
+    d="M110 132 C110 92 210 92 210 132 L206 118 C184 102 136 102 114 118 Z"
+    fill="#ead5cc"
+  />
+
+  <!-- Face -->
+  <path
+    d="M112 144 C112 100 208 100 208 144 C208 184 187 210 160 210 C133 210 112 184 112 144 Z"
+    fill="url(#hz-skin)"
+  />
+
+  <!-- Cheek Blush -->
+  <ellipse cx="129" cy="166" rx="10" ry="5.5" fill="#df7c86" opacity="0.34" />
+  <ellipse cx="191" cy="166" rx="10" ry="5.5" fill="#df7c86" opacity="0.34" />
+
+  <!-- Eyebrows -->
+  <path d="M124 132 Q137 125 149 131" stroke="#28191e" stroke-width="3" stroke-linecap="round" />
+  <path d="M171 131 Q183 125 196 132" stroke="#28191e" stroke-width="3" stroke-linecap="round" />
+
+  <!-- Bright Expressive Eyes -->
+  <ellipse cx="137" cy="148" rx="8.8" ry="7.4" fill="#ffffff" />
+  <ellipse cx="183" cy="148" rx="8.8" ry="7.4" fill="#ffffff" />
+  <circle cx="138" cy="148" r="5" fill="#2d1c21" />
+  <circle cx="182" cy="148" r="5" fill="#2d1c21" />
+  <circle cx="138" cy="148" r="2.5" fill="#120b0d" />
+  <circle cx="182" cy="148" r="2.5" fill="#120b0d" />
+  <circle cx="140" cy="145.5" r="1.7" fill="#ffffff" />
+  <circle cx="184" cy="145.5" r="1.7" fill="#ffffff" />
+  <path d="M127 146 Q137 138 147 146" stroke="#1b1114" stroke-width="2.4" stroke-linecap="round" />
+  <path d="M173 146 Q183 138 193 146" stroke="#1b1114" stroke-width="2.4" stroke-linecap="round" />
+
+  <!-- Nose -->
+  <path d="M159 152 Q164 162 157 166" stroke="#c78b68" stroke-width="2.2" stroke-linecap="round" />
+
+  <!-- Bright Approachable Smile -->
+  <path d="M145 178 Q160 190 175 178" fill="#ffffff" stroke="#a64f5b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+  <path d="M149 183 Q160 190 171 183" stroke="#b65d68" stroke-width="1.8" stroke-linecap="round" />
+
+  <!-- Front Hijab Folds & Drape -->
+  <path
+    d="M100 144 C100 94 128 74 160 74 C192 74 220 94 220 144 C220 178 206 208 182 222 C168 230 148 234 124 232 C108 214 100 182 100 144 Z M114 144 C114 182 134 208 160 208 C186 208 206 182 206 144 C206 112 186 98 160 98 C134 98 114 112 114 144 Z"
+    fill="url(#hz-hijab-drape)"
+    fill-rule="evenodd"
+  />
+  <!-- Drape Fold Lines Over Chest -->
+  <path
+    d="M102 220 C122 252 168 264 218 240 C224 258 224 278 214 294 C172 308 122 300 96 276 C94 256 96 236 102 220 Z"
+    fill="url(#hz-hijab)"
+  />
+  <path
+    d="M116 238 C144 258 182 262 210 248"
+    stroke="#d3b0a5"
+    stroke-opacity="0.28"
+    stroke-width="2"
+    stroke-linecap="round"
+  />
+  <path
+    d="M126 78 C146 68 176 68 196 80"
+    stroke="#d3b0a5"
+    stroke-opacity="0.24"
+    stroke-width="2.4"
+    stroke-linecap="round"
+  />
+</svg>

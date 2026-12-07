@@ -19,9 +19,9 @@ const OPEN_FAN_POSITIONS = [
 ] as const;
 
 const PEEK_BEHIND_POSITIONS = [
-  { x: -122, y: -142, rotate: -6 },
-  { x: 0, y: -164, rotate: 0 },
-  { x: 122, y: -142, rotate: 6 },
+  { x: -138, y: -142, rotate: -6 },
+  { x: 0, y: -220, rotate: 0 },
+  { x: 138, y: -142, rotate: 6 },
 ] as const;
 
 function FolderPageContent({
@@ -40,17 +40,18 @@ function FolderPageContent({
       <div className="relative h-full w-full overflow-hidden rounded-[inherit]">
         <Image
           src={member.image}
-          alt={`${member.name} — ${member.role}`}
+          alt={member.name}
           fill
-          sizes="160px"
-          className="object-cover"
+          sizes="180px"
+          unoptimized={member.image.endsWith(".svg")}
+          className="object-cover object-top"
         />
+        <span className="absolute top-2 left-2 rounded-md bg-black/55 backdrop-blur-xs border border-white/15 px-1.5 py-0.5 font-mono text-[9px] font-semibold tracking-[0.12em] text-[var(--brand-sand)]">
+          {indexLabel}
+        </span>
         <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/90 via-black/55 to-transparent p-2.5 text-left">
           <p className="text-[11px] font-bold text-white leading-tight truncate">
             {member.name}
-          </p>
-          <p className="font-mono text-[9px] text-[var(--brand-sand)] truncate mt-0.5">
-            {member.role}
           </p>
         </div>
       </div>
@@ -95,9 +96,11 @@ function FolderPageContent({
         <p className="text-[11px] font-bold text-white leading-tight truncate">
           {member.name}
         </p>
-        <p className="font-mono text-[8.5px] text-[var(--ink-on-dark-muted)] leading-tight line-clamp-2">
-          {member.role}
-        </p>
+        {member.role && (
+          <p className="font-mono text-[8.5px] text-[var(--ink-on-dark-muted)] leading-tight line-clamp-2">
+            {member.role}
+          </p>
+        )}
       </div>
     </div>
   );
@@ -192,8 +195,8 @@ export function AboutTeamFolder() {
           />
 
           <p className="text-sm sm:text-base text-[var(--ink-on-dark-muted)] leading-relaxed">
-            Pick any profile from the folder to inspect each specialist behind
-            our work.
+            Pick any profile from the folder to meet the team behind Digital
+            Logical Solutions.
           </p>
         </div>
 
@@ -298,7 +301,7 @@ export function AboutTeamFolder() {
                   onClick={() => handlePageClick(idx)}
                   onMouseMove={(e) => handlePageMouseMove(e, idx)}
                   onMouseLeave={() => handlePageMouseLeave(idx)}
-                  aria-label={`Inspect ${member.name}, ${member.role}`}
+                  aria-label={`Inspect ${member.name}`}
                   aria-pressed={activeIndex === idx}
                   data-cursor={isPicked ? "Fan" : "Pick"}
                   initial={false}

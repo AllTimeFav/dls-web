@@ -126,20 +126,21 @@ export function ProfileCard({
               {indexLabel}
             </span>
             <span className="rounded-full border border-[var(--brand-primary)]/45 bg-[var(--brand-primary)]/15 px-2.5 py-0.5 font-mono text-[10px] uppercase tracking-wider text-white/90">
-              {member.specialty}
+              {member.specialty ?? "Core Team"}
             </span>
           </div>
 
-          {/* Center Visual Showcase (Photo if present, otherwise Monogram Crest) */}
+          {/* Center Visual Showcase (Bitmoji / Portrait if present, otherwise Monogram Crest) */}
           <div className="flex flex-col items-center text-center space-y-3 py-1">
             {member.image ? (
-              <div className="relative size-24 rounded-2xl overflow-hidden border border-white/20 shadow-[0_12px_30px_-10px_rgba(0,0,0,0.7)]">
+              <div className="relative size-36 rounded-2xl overflow-hidden border border-white/20 ring-1 ring-[var(--brand-primary-bright)]/40 shadow-[0_16px_36px_-10px_rgba(0,0,0,0.75)]">
                 <Image
                   src={member.image}
-                  alt={`${member.name} — ${member.role}`}
+                  alt={`${member.name} — Digital Logical Solutions`}
                   fill
-                  sizes="96px"
-                  className="object-cover"
+                  sizes="144px"
+                  unoptimized={member.image.endsWith(".svg")}
+                  className="object-cover object-top"
                 />
               </div>
             ) : (
@@ -159,25 +160,46 @@ export function ProfileCard({
             )}
 
             <div className="space-y-1">
-              <h3 className="text-xl font-bold text-white leading-snug">
+              <h3 className="text-2xl font-bold text-white leading-snug">
                 {member.name}
               </h3>
-              <p className="font-mono text-xs text-[var(--brand-primary-bright)]">
-                {member.role}
-              </p>
+              {member.role ? (
+                <p className="font-mono text-xs text-[var(--brand-primary-bright)]">
+                  {member.role}
+                </p>
+              ) : (
+                <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-[var(--brand-sand)]">
+                  Digital Logical Solutions · Lahore
+                </p>
+              )}
             </div>
 
-            <p className="text-xs sm:text-sm text-[var(--ink-on-dark-muted)] leading-relaxed">
-              {member.bio}
-            </p>
+            {member.bio && (
+              <p className="text-xs sm:text-sm text-[var(--ink-on-dark-muted)] leading-relaxed">
+                {member.bio}
+              </p>
+            )}
           </div>
 
           {/* Bottom Frosted-Glass ProfileCard Dock */}
           <div className="rounded-2xl border border-white/15 bg-black/45 backdrop-blur-md p-3 flex items-center justify-between gap-3">
             <div className="min-w-0 flex items-center gap-2.5">
-              <div className="shrink-0 flex size-9 items-center justify-center rounded-full bg-[var(--brand-primary)] font-mono text-xs font-bold text-white">
-                {member.initials}
-              </div>
+              {member.image ? (
+                <div className="relative shrink-0 size-9 rounded-full overflow-hidden border border-white/20 bg-[var(--brand-primary)]">
+                  <Image
+                    src={member.image}
+                    alt={member.name}
+                    fill
+                    sizes="36px"
+                    unoptimized={member.image.endsWith(".svg")}
+                    className="object-cover object-top"
+                  />
+                </div>
+              ) : (
+                <div className="shrink-0 flex size-9 items-center justify-center rounded-full bg-[var(--brand-primary)] font-mono text-xs font-bold text-white">
+                  {member.initials}
+                </div>
+              )}
               <div className="min-w-0 text-left">
                 <p className="truncate font-mono text-xs font-medium text-white">
                   {member.handle}

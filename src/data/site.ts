@@ -49,9 +49,9 @@ export interface TeamMember {
   name: string;
   initials: string;
   handle: string;
-  role: string;
-  specialty: string;
-  bio: string;
+  role?: string;
+  specialty?: string;
+  bio?: string;
   image?: string;
 }
 
@@ -403,39 +403,31 @@ export const CONTACT_SELECT_OPTIONS = [
 
 export const TEAM_MEMBERS: TeamMember[] = [
   {
-    id: "hamza-tariq",
-    name: "Hamza Tariq",
-    initials: "HT",
-    handle: "@hamza.dls",
-    role: "Strategy & Growth Lead",
-    specialty: "Search & Acquisition",
-    bio: "Leads campaign roadmaps, paid search architecture, and measurable growth planning across client engagements.",
+    id: "haleema-abid",
+    name: "Haleema Abid",
+    initials: "HA",
+    handle: "@haleema.dls",
+    image: "/images/team/haleema-abid.svg",
   },
   {
-    id: "ayesha-siddiqui",
-    name: "Ayesha Siddiqui",
-    initials: "AS",
-    handle: "@ayesha.dls",
-    role: "Creative & Content Director",
-    specialty: "Brand & Social Systems",
-    bio: "Shapes brand voice, visual identity systems, and cohesive social storytelling built for steady audience trust.",
+    id: "aroosa-zulqarnain",
+    name: "Aroosa Zulqarnain",
+    initials: "AZ",
+    handle: "@aroosa.dls",
+    image: "/images/team/aroosa-zulqarnain.svg",
   },
   {
-    id: "bilal-mehmood",
-    name: "Bilal Mehmood",
-    initials: "BM",
-    handle: "@bilal.dls",
-    role: "Lead Web Engineer",
-    specialty: "Next.js & Modern UI",
-    bio: "Architects fast, accessible web experiences with clean code, responsive precision, and purposeful motion.",
+    id: "hibba-zafar",
+    name: "Hibba Zafar",
+    initials: "HZ",
+    handle: "@hibba.dls",
+    image: "/images/team/hibba-zafar.svg",
   },
   {
-    id: "zainab-farooq",
-    name: "Zainab Farooq",
-    initials: "ZF",
-    handle: "@zainab.dls",
-    role: "Performance & SEO Specialist",
-    specialty: "Analytics & Technical SEO",
-    bio: "Drives technical site health, local discovery signals, and transparent milestone reporting from kickoff to launch.",
+    id: "narjis-fatima",
+    name: "Narjis Fatima",
+    initials: "NF",
+    handle: "@narjis.dls",
+    image: "/images/team/narjis-fatima.svg",
   },
 ];
