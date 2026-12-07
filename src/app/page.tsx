@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowDown, ArrowRight, ArrowUpRight } from "lucide-react";
+import { ArrowRight, ArrowUpRight } from "lucide-react";
 import {
   MARQUEE_ITEMS,
   SERVICES,
@@ -11,7 +11,6 @@ import { Badge } from "@/components/ui/badge";
 import {
   InfiniteMarquee,
   SpotlightCard,
-  TiltedCard,
 } from "@/components/motion/MotionPrimitives";
 import { FadeUp } from "@/components/motion/FadeUp";
 import { TextReveal } from "@/components/motion/TextReveal";
@@ -25,10 +24,9 @@ import {
   SectionProgressRail,
   type RailSection,
 } from "@/components/motion/SectionProgressRail";
-import { InteractiveGridCanvas } from "@/components/motion/InteractiveGridCanvas";
+import { HeroHorizonBackdrop } from "@/components/motion/HeroHorizonBackdrop";
 import { DecryptedText } from "@/components/motion/DecryptedText";
 import { SiteLoadCurtain } from "@/components/motion/SiteLoadCurtain";
-import { HeroShowcaseDeck } from "@/components/sections/HeroShowcaseDeck";
 import { HomeProcessTimeline } from "@/components/sections/HomeProcessTimeline";
 import { PillarIcon, ServiceIcon } from "@/components/shared/ServiceIcon";
 import { CtaBanner } from "@/components/shared/CtaBanner";
@@ -50,7 +48,7 @@ export default function HomePage() {
 
       <CurtainStack>
         {/* =================================================================
-            1. FULL-HEIGHT ARCHITECTURAL HERO (Pinned Curtain Base)
+            1. FULL-HEIGHT CENTERED HORIZON HERO (Pinned Curtain Base)
             ================================================================= */}
         <StackingSection
           id="hero"
@@ -60,113 +58,78 @@ export default function HomePage() {
           isFirst
           className="min-h-[100svh] flex flex-col justify-between pt-16 sm:pt-[72px]"
         >
-          {/* Decorative canvas clipped safely inside the sticky frame */}
-          <div className="pointer-events-none absolute inset-0 overflow-hidden">
-            <InteractiveGridCanvas cellSize={56} beamCount={6} showAurora={false} />
-          </div>
+          <HeroHorizonBackdrop />
 
-          <div className="relative z-10 mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8 flex-1 flex flex-col justify-between py-4 sm:py-6 lg:py-7">
-            {/* Top Editorial Metadata Rail */}
+          <div className="relative z-10 mx-auto w-full max-w-5xl px-4 sm:px-6 lg:px-8 flex-1 flex flex-col items-center justify-center text-center pt-8 pb-24 sm:pt-10 sm:pb-28 lg:pb-32">
+            {/* Centered Studio Eyebrow */}
             <FadeUp immediate yOffset={10}>
-              <div className="flex flex-wrap items-center justify-between gap-4 pb-4 border-b border-white/12">
-                <div className="inline-flex items-center gap-2.5 text-xs font-mono uppercase tracking-[0.18em] text-white/85">
-                  <span className="size-2 rounded-full bg-[var(--brand-primary)]" />
-                  <DecryptedText text={SITE_INFO.tagline} />
-                </div>
-
-                <div className="hidden sm:flex items-center gap-6 font-mono text-xs uppercase tracking-[0.14em] text-[var(--ink-on-dark-muted)]">
-                  <span>{SITE_INFO.location}</span>
-                  <span className="text-white/20">/</span>
-                  <span className="text-white">06 Core Capabilities</span>
-                </div>
+              <div className="inline-flex items-center gap-2.5 rounded-full border border-white/15 bg-white/5 px-4 py-1.5 backdrop-blur-sm">
+                <span className="size-1.5 rounded-full bg-[var(--brand-primary-bright)] shadow-[0_0_10px_var(--brand-primary-bright)]" />
+                <span className="font-mono text-[11px] uppercase tracking-[0.2em] text-white/85">
+                  <DecryptedText
+                    text={`Digital Growth Studio · ${SITE_INFO.location}`}
+                  />
+                </span>
               </div>
             </FadeUp>
 
-            {/* Center Monumental Masked Typography */}
-            <div className="py-3 sm:py-4 lg:py-5">
+            {/* Monumental Centered 2-Line Headline */}
+            <div className="mt-7 sm:mt-8">
               <TextReveal
                 as="h1"
                 immediate
                 stagger={0.1}
-                className="text-5xl sm:text-7xl lg:text-[76px] xl:text-[86px] font-extrabold tracking-[-0.04em] leading-[0.98] text-white"
+                className="text-center text-5xl sm:text-7xl lg:text-[84px] xl:text-[94px] font-extrabold tracking-[-0.04em] leading-[1.01] text-white"
                 lines={[
                   <span key="line-1" className="block">
                     Creativity
                   </span>,
-                  <span
-                    key="line-2"
-                    className="mt-2 sm:mt-3 flex flex-wrap items-baseline gap-x-4 gap-y-2"
-                  >
-                    <span>Backed by</span>
-                    <span className="inline-block rounded-xl bg-[var(--brand-primary)] px-4 sm:px-6 py-1 sm:py-1.5 text-white shadow-[0_14px_36px_-10px_var(--brand-primary)]">
-                      Logic.
-                    </span>
+                  <span key="line-2" className="mt-1 sm:mt-1.5 block">
+                    <span>Backed by </span>
+                    <span className="dls-hero-accent">Logic.</span>
                   </span>,
                 ]}
               />
             </div>
 
-            {/* Bottom Asymmetric Split: Narrative + Magnetic CTA | 3D Tilt Showcase Deck */}
-            <div className="pt-5 border-t border-white/12 grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 items-stretch">
-              <div className="lg:col-span-5 flex flex-col justify-between gap-6 lg:pt-2 lg:pb-1">
-                <div className="space-y-5">
-                  <FadeUp immediate delay={0.14}>
-                    <p className="text-base sm:text-lg text-[var(--ink-on-dark-muted)] leading-relaxed">
-                      Strategic marketing, impactful content, and modern digital
-                      experiences engineered to help your business attract, engage,
-                      and convert with clarity.
-                    </p>
-                  </FadeUp>
+            {/* Centered Narrative Copy */}
+            <FadeUp immediate delay={0.14}>
+              <p className="mt-6 sm:mt-7 mx-auto max-w-2xl text-base sm:text-lg lg:text-[19px] text-[var(--ink-on-dark-muted)] leading-relaxed">
+                Strategic marketing, impactful content, and modern digital
+                experiences engineered to help your business attract, engage, and
+                convert with clarity.
+              </p>
+            </FadeUp>
 
-                  <FadeUp immediate delay={0.22}>
-                    <div className="flex flex-wrap items-center gap-4">
-                      <MagneticButton>
-                        <Link
-                          href="/contact"
-                          data-cursor="Start"
-                          className={cn(
-                            buttonVariants({ size: "lg" }),
-                            "h-12 px-7 rounded-xl bg-[var(--brand-primary)] hover:bg-[var(--brand-primary-hover)] text-white font-semibold transition-colors"
-                          )}
-                        >
-                          Start a Project
-                          <ArrowRight className="size-4" />
-                        </Link>
-                      </MagneticButton>
-
-                      <Link
-                        href="/services"
-                        data-cursor="Explore"
-                        className={cn(
-                          buttonVariants({ variant: "outline", size: "lg" }),
-                          "h-12 px-6 rounded-xl border-white/25 bg-transparent text-white hover:bg-white hover:text-[var(--ink-primary)] font-medium transition-colors"
-                        )}
-                      >
-                        Explore Services
-                      </Link>
-                    </div>
-                  </FadeUp>
-                </div>
-
-                <FadeUp immediate delay={0.28}>
-                  <a
-                    href="#expertise"
-                    className="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-[0.16em] text-white/60 hover:text-white transition-colors"
+            {/* Centered Dual CTAs (Existing Site Rounded-XL System) */}
+            <FadeUp immediate delay={0.22}>
+              <div className="mt-8 sm:mt-9 flex flex-wrap items-center justify-center gap-4">
+                <MagneticButton>
+                  <Link
+                    href="/contact"
+                    data-cursor="Start"
+                    className={cn(
+                      buttonVariants({ size: "lg" }),
+                      "h-12 px-7 rounded-xl bg-[var(--brand-primary)] hover:bg-[var(--brand-primary-hover)] text-white font-semibold shadow-[0_14px_34px_-10px_var(--brand-primary-glow)] transition-colors"
+                    )}
                   >
-                    <ArrowDown className="size-3.5 text-[var(--brand-primary-bright)]" />
-                    Scroll to explore capabilities
-                  </a>
-                </FadeUp>
-              </div>
+                    Start a Project
+                    <ArrowRight className="size-4" />
+                  </Link>
+                </MagneticButton>
 
-              <div className="lg:col-span-7">
-                <FadeUp immediate delay={0.18} yOffset={18}>
-                  <TiltedCard maxTilt={4.5}>
-                    <HeroShowcaseDeck />
-                  </TiltedCard>
-                </FadeUp>
+                <Link
+                  href="/services"
+                  data-cursor="Explore"
+                  className={cn(
+                    buttonVariants({ variant: "outline", size: "lg" }),
+                    "h-12 px-6 rounded-xl border-white/25 bg-white/5 text-white hover:bg-white hover:text-[var(--ink-primary)] font-medium transition-colors"
+                  )}
+                >
+                  Explore Services
+                </Link>
               </div>
-            </div>
+            </FadeUp>
           </div>
 
           {/* Bottom Infinite Capability Ticker */}

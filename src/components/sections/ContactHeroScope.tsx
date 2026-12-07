@@ -10,6 +10,7 @@ import { FadeUp } from "@/components/motion/FadeUp";
 import { TextReveal } from "@/components/motion/TextReveal";
 import { DLS_SPRING } from "@/components/motion/tokens";
 import { useMotionEnvironment } from "@/components/motion/useMotionEnvironment";
+import { PageHeroHudRail } from "@/components/shared/PageHeroHudRail";
 
 const HERO_SCOPE_CHIPS = [
   { value: "website-development", label: "Website" },
@@ -101,17 +102,17 @@ export function ContactHeroScope() {
 
   return (
     <div className="relative z-10 mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8 flex-1 flex flex-col justify-between">
-      {/* Top-Left Live Availability Indicator */}
-      <FadeUp immediate yOffset={8}>
-        <div className="inline-flex items-center gap-2.5 text-xs sm:text-sm">
-          <span className="size-2 rounded-full bg-emerald-400 shadow-[0_0_10px_rgba(52,211,153,0.75)]" />
-          <span className="font-medium text-white/90">Available now</span>
-          <span className="text-white/30">·</span>
-          <span className="font-mono text-xs text-white/50">
-            {lahoreTime ? `Lahore · ${lahoreTime} PKT` : "Lahore PKT"}
+      {/* Top Editorial Technical HUD Rail + Live Availability */}
+      <PageHeroHudRail
+        label="DLS // PROJECT INQUIRY"
+        metaLeft={
+          <span className="inline-flex items-center gap-2 text-white/85">
+            <span className="size-1.5 rounded-full bg-emerald-400 shadow-[0_0_8px_rgba(52,211,153,0.75)]" />
+            Available Now
           </span>
-        </div>
-      </FadeUp>
+        }
+        metaRight={lahoreTime ? `Lahore · ${lahoreTime} PKT` : "Lahore PKT"}
+      />
 
       {/* Centered Minimalist Interactive Core */}
       <div className="my-auto py-10 flex flex-col items-center text-center max-w-3xl mx-auto">

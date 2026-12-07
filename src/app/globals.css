@@ -284,6 +284,23 @@
   color: transparent;
 }
 
+.dls-shiny-text.italic {
+  padding-inline: 0.04em 0.18em;
+  margin-inline-end: -0.12em;
+}
+
+.dls-hero-accent {
+  background: linear-gradient(
+    105deg,
+    var(--brand-primary-bright) 0%,
+    #d45b82 58%,
+    var(--brand-sand) 100%
+  );
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+}
+
 @media (prefers-reduced-motion: no-preference) {
   .dls-blur-word {
     animation: dls-blur-reveal 0.34s cubic-bezier(0.22, 1, 0.36, 1) both;

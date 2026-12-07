@@ -23,6 +23,7 @@ import { GsapKineticStatement } from "@/components/motion/GsapKineticStatement";
 import { AboutTeamFolder } from "@/components/sections/AboutTeamFolder";
 import { PillarIcon } from "@/components/shared/ServiceIcon";
 import { CtaBanner } from "@/components/shared/CtaBanner";
+import { PageHeroHudRail } from "@/components/shared/PageHeroHudRail";
 import { cn } from "@/lib/utils";
 
 export const metadata: Metadata = {
@@ -127,22 +128,11 @@ export default function AboutPage() {
 
           <div className="relative z-10 mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8 flex-1 flex flex-col justify-between">
             {/* Top Editorial Technical HUD Rail */}
-            <FadeUp immediate yOffset={8}>
-              <div className="flex flex-wrap items-center justify-between gap-4 pb-4 border-b border-white/10">
-                <div className="inline-flex items-center gap-2.5 font-mono text-[11px] uppercase tracking-[0.18em] text-white/80">
-                  <span className="size-2 rounded-full bg-[var(--brand-primary-bright)] shadow-[0_0_10px_var(--brand-primary-bright)]" />
-                  <DecryptedText text="DLS // STUDIO PROFILE" scrambleOnHover />
-                </div>
-
-                <div className="hidden sm:flex items-center gap-4 font-mono text-[11px] uppercase tracking-[0.16em] text-[var(--ink-on-dark-muted)]">
-                  <span>{SITE_INFO.location}</span>
-                  <span className="text-white/20">/</span>
-                  <span className="text-[var(--brand-sand)]">
-                    STRATEGY · CREATIVE · WEB
-                  </span>
-                </div>
-              </div>
-            </FadeUp>
+            <PageHeroHudRail
+              label="DLS // STUDIO PROFILE"
+              metaLeft={SITE_INFO.location}
+              metaRight="STRATEGY · CREATIVE · WEB"
+            />
 
             {/* Centered Technical Core */}
             <div className="my-auto py-8 sm:py-10 max-w-4xl mx-auto text-center space-y-6">

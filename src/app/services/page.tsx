@@ -25,6 +25,7 @@ import { ServicesExplorer } from "@/components/sections/ServicesExplorer";
 import { ServicesFlowingMenu } from "@/components/sections/ServicesFlowingMenu";
 import { PillarIcon } from "@/components/shared/ServiceIcon";
 import { CtaBanner } from "@/components/shared/CtaBanner";
+import { PageHeroHudRail } from "@/components/shared/PageHeroHudRail";
 
 export const metadata: Metadata = {
   title: "Services",
@@ -60,14 +61,21 @@ export default function ServicesPage() {
           zIndex={10}
           theme="dark"
           isFirst
-          className="min-h-[88svh] lg:min-h-screen flex items-center pt-28 pb-16 sm:pt-32 sm:pb-20 lg:pt-28 lg:pb-16"
+          className="min-h-[90svh] lg:min-h-screen flex flex-col justify-between pt-20 sm:pt-24 pb-16 sm:pb-20"
         >
           <div className="pointer-events-none absolute inset-0 overflow-hidden">
             <InteractiveGridCanvas cellSize={56} beamCount={5} showAurora={false} />
           </div>
 
-          <div className="relative z-10 mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 xl:gap-14 items-center lg:pr-10 xl:pr-0">
+          <div className="relative z-10 mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8 flex-1 flex flex-col justify-between">
+            <PageHeroHudRail
+              label="DLS // CAPABILITIES & PACKAGES"
+              metaLeft="06 CORE SERVICES"
+              metaRight="SEO · ADS · WEB · SOCIAL"
+            />
+
+            <div className="my-auto py-8 sm:py-10">
+              <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 xl:gap-14 items-center lg:pr-10 xl:pr-0">
               <div className="lg:col-span-5 space-y-6">
                 <FadeUp immediate yOffset={10}>
                   <span className="inline-flex items-center gap-2 rounded-full border border-[var(--brand-primary)]/45 bg-[var(--brand-deep)]/70 px-4 py-1.5 text-xs font-mono uppercase tracking-[0.16em] text-white">
@@ -113,7 +121,10 @@ export default function ServicesPage() {
                   <ServicesFlowingMenu />
                 </FadeUp>
               </div>
+              </div>
             </div>
+
+            <div className="hidden lg:block h-2" aria-hidden="true" />
           </div>
         </StackingSection>
 
