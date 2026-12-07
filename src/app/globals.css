@@ -210,6 +210,12 @@
   }
 }
 
+@keyframes dls-radar-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
 @keyframes dls-blur-reveal {
   0% {
     opacity: 0;
@@ -278,6 +284,15 @@
 
   .dls-marquee-track {
     animation: dls-marquee 32s linear infinite;
+  }
+
+  .dls-flowing-marquee-track {
+    animation: dls-marquee 18s linear infinite;
+  }
+
+  .dls-radar-sweep {
+    animation: dls-radar-spin 9s linear infinite;
+    transform-origin: center;
   }
 
   .dls-marquee-wrapper:hover .dls-marquee-track,

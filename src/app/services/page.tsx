@@ -22,6 +22,7 @@ import {
 import { InteractiveGridCanvas } from "@/components/motion/InteractiveGridCanvas";
 import { DecryptedText } from "@/components/motion/DecryptedText";
 import { ServicesExplorer } from "@/components/sections/ServicesExplorer";
+import { ServicesFlowingMenu } from "@/components/sections/ServicesFlowingMenu";
 import { PillarIcon } from "@/components/shared/ServiceIcon";
 import { CtaBanner } from "@/components/shared/CtaBanner";
 
@@ -59,51 +60,59 @@ export default function ServicesPage() {
           zIndex={10}
           theme="dark"
           isFirst
-          className="min-h-[88svh] lg:min-h-screen flex items-center pt-32 pb-20 sm:pt-40 sm:pb-24"
+          className="min-h-[88svh] lg:min-h-screen flex items-center pt-28 pb-16 sm:pt-32 sm:pb-20 lg:pt-28 lg:pb-16"
         >
           <div className="pointer-events-none absolute inset-0 overflow-hidden">
             <InteractiveGridCanvas cellSize={56} beamCount={5} showAurora={false} />
           </div>
 
           <div className="relative z-10 mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
-            <div className="max-w-3xl space-y-6">
-              <FadeUp immediate yOffset={10}>
-                <span className="inline-flex items-center gap-2 rounded-full border border-[var(--brand-primary)]/45 bg-[var(--brand-deep)]/70 px-4 py-1.5 text-xs font-mono uppercase tracking-[0.16em] text-white">
-                  <Sparkles className="size-3.5 text-[var(--brand-primary-bright)]" />
-                  <DecryptedText text="Tailored Digital Capabilities" />
-                </span>
-              </FadeUp>
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 xl:gap-14 items-center lg:pr-10 xl:pr-0">
+              <div className="lg:col-span-5 space-y-6">
+                <FadeUp immediate yOffset={10}>
+                  <span className="inline-flex items-center gap-2 rounded-full border border-[var(--brand-primary)]/45 bg-[var(--brand-deep)]/70 px-4 py-1.5 text-xs font-mono uppercase tracking-[0.16em] text-white">
+                    <Sparkles className="size-3.5 text-[var(--brand-primary-bright)]" />
+                    <DecryptedText text="Tailored Digital Capabilities" />
+                  </span>
+                </FadeUp>
 
-              <TextReveal
-                as="h1"
-                immediate
-                text="The Right Digital Solutions for Your Business"
-                className="text-4xl sm:text-5xl lg:text-6xl font-extrabold leading-[1.06] text-white"
-                highlightWords={["Your", "Digital"]}
-                highlightClassName="text-[var(--brand-primary-bright)]"
-              />
+                <TextReveal
+                  as="h1"
+                  immediate
+                  text="The Right Digital Solutions for Your Business"
+                  className="text-4xl sm:text-5xl xl:text-[52px] font-extrabold leading-[1.06] text-white"
+                  highlightWords={["Your", "Digital"]}
+                  highlightClassName="text-[var(--brand-primary-bright)]"
+                />
 
-              <FadeUp immediate delay={0.14}>
-                <p className="text-base sm:text-lg text-[var(--ink-on-dark-muted)] leading-relaxed max-w-2xl">
-                  From targeted individual services to complete digital growth
-                  packages, explore flexible solutions crafted around what your
-                  brand needs next.
-                </p>
-              </FadeUp>
+                <FadeUp immediate delay={0.14}>
+                  <p className="text-base sm:text-lg text-[var(--ink-on-dark-muted)] leading-relaxed max-w-2xl">
+                    From targeted individual services to complete digital growth
+                    packages, explore flexible solutions crafted around what your
+                    brand needs next.
+                  </p>
+                </FadeUp>
 
-              <FadeUp immediate delay={0.22}>
-                <div className="pt-2 flex flex-wrap items-center gap-3">
-                  {TRUST_BADGES.map(({ label, icon: Icon }) => (
-                    <span
-                      key={label}
-                      className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-4 py-2 text-xs font-medium text-white/90"
-                    >
-                      <Icon className="size-3.5 text-[var(--brand-primary-bright)]" />
-                      {label}
-                    </span>
-                  ))}
-                </div>
-              </FadeUp>
+                <FadeUp immediate delay={0.22}>
+                  <div className="pt-2 flex flex-wrap items-center gap-3">
+                    {TRUST_BADGES.map(({ label, icon: Icon }) => (
+                      <span
+                        key={label}
+                        className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-4 py-2 text-xs font-medium text-white/90"
+                      >
+                        <Icon className="size-3.5 text-[var(--brand-primary-bright)]" />
+                        {label}
+                      </span>
+                    ))}
+                  </div>
+                </FadeUp>
+              </div>
+
+              <div className="lg:col-span-7">
+                <FadeUp immediate delay={0.18} yOffset={18}>
+                  <ServicesFlowingMenu />
+                </FadeUp>
+              </div>
             </div>
           </div>
         </StackingSection>

@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useRef, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import { useSearchParams } from "next/navigation";
 import { AnimatePresence, motion } from "framer-motion";
 import { AlertCircle, ArrowRight, CheckCircle2, Loader2, RotateCcw } from "lucide-react";
@@ -49,6 +49,26 @@ export function ContactForm() {
   const fullNameRef = useRef<HTMLInputElement>(null);
   const emailRef = useRef<HTMLInputElement>(null);
   const detailsRef = useRef<HTMLTextAreaElement>(null);
+
+  useEffect(() => {
+    const handleServiceSelect = (event: Event) => {
+      const customEvent = event as CustomEvent<string>;
+      const nextValue = customEvent.detail;
+      if (!nextValue) return;
+      const isValid = CONTACT_SELECT_OPTIONS.some((opt) => opt.value === nextValue);
+      if (!isValid) return;
+
+      setServiceOverride(nextValue);
+      setTouched((prev) => ({ ...prev, service: true }));
+      setErrors((prev) => ({ ...prev, service: undefined }));
+      setSubmitted(false);
+    };
+
+    window.addEventListener("dls:select-service", handleServiceSelect);
+    return () => {
+      window.removeEventListener("dls:select-service", handleServiceSelect);
+    };
+  }, []);
 
   function validateField(name: keyof FormErrors, value: string): string | undefined {
     const trimmed = value.trim();

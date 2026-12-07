@@ -188,7 +188,7 @@ export function ServicesExplorer() {
                 DIGITAL GROWTH PACKAGES (3 Equal-Height Articles — NO PRICES)
                 =============================================================== */}
             {showPackages && (
-              <div className="space-y-8">
+              <div id="growth-packages" className="space-y-8 scroll-mt-24">
                 <div className="max-w-2xl space-y-2">
                   <span className="font-mono text-xs font-semibold uppercase tracking-[0.16em] text-[var(--brand-primary)]">
                     <DecryptedText text="02 / Integrated Roadmaps" />

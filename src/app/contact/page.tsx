@@ -1,8 +1,6 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
-import { Sparkles } from "lucide-react";
 import { FadeUp } from "@/components/motion/FadeUp";
-import { TextReveal } from "@/components/motion/TextReveal";
 import {
   CurtainStack,
   StackingSection,
@@ -15,6 +13,7 @@ import { InteractiveGridCanvas } from "@/components/motion/InteractiveGridCanvas
 import { DecryptedText } from "@/components/motion/DecryptedText";
 import { ContactForm } from "@/components/sections/ContactForm";
 import { ContactDirectCards } from "@/components/sections/ContactDirectCards";
+import { ContactHeroScope } from "@/components/sections/ContactHeroScope";
 
 export const metadata: Metadata = {
   title: "Contact",
@@ -34,7 +33,7 @@ export default function ContactPage() {
 
       <CurtainStack>
         {/* =================================================================
-            1. FOCUSED DARK HEADER
+            1. FULL-SCREEN MAGNETIC CONTACT LAUNCHER
             ================================================================= */}
         <StackingSection
           id="contact-hero"
@@ -42,40 +41,17 @@ export default function ContactPage() {
           zIndex={10}
           theme="dark"
           isFirst
-          fullHeight={false}
-          className="min-h-[68svh] lg:min-h-[76svh] flex items-center pt-32 pb-20 sm:pt-40 sm:pb-24"
+          className="min-h-[90svh] lg:min-h-screen flex flex-col justify-between pt-20 sm:pt-24 pb-16 sm:pb-20"
         >
           <div className="pointer-events-none absolute inset-0 overflow-hidden">
-            <InteractiveGridCanvas cellSize={56} beamCount={5} showAurora={false} />
+            <InteractiveGridCanvas cellSize={56} beamCount={6} showAurora={true} />
+            <div
+              aria-hidden="true"
+              className="absolute inset-0 bg-[radial-gradient(ellipse_56%_46%_at_50%_50%,rgba(10,10,11,0.86)_0%,rgba(10,10,11,0.38)_62%,transparent_100%)]"
+            />
           </div>
 
-          <div className="relative z-10 mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
-            <div className="max-w-3xl space-y-5">
-              <FadeUp immediate yOffset={10}>
-                <span className="inline-flex items-center gap-2 rounded-full border border-[var(--brand-primary)]/45 bg-[var(--brand-deep)]/65 px-4 py-1.5 text-xs font-mono uppercase tracking-[0.16em] text-white">
-                  <Sparkles className="size-3.5 text-[var(--brand-primary-bright)]" />
-                  <DecryptedText text="Get In Touch" />
-                </span>
-              </FadeUp>
-
-              <TextReveal
-                as="h1"
-                immediate
-                text="Let's Start a Conversation."
-                className="text-4xl sm:text-5xl lg:text-6xl font-extrabold leading-[1.06] text-white"
-                highlightWords={["Conversation"]}
-                highlightClassName="text-[var(--brand-primary-bright)]"
-              />
-
-              <FadeUp immediate delay={0.14}>
-                <p className="text-base sm:text-lg text-[var(--ink-on-dark-muted)] leading-relaxed max-w-2xl">
-                  Reach out to us for business enquiries, project discussions, and
-                  tailored digital proposals. Our team is ready to move your ideas
-                  forward.
-                </p>
-              </FadeUp>
-            </div>
-          </div>
+          <ContactHeroScope />
         </StackingSection>
 
         {/* =================================================================

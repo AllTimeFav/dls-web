@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowRight, Compass, Eye, Sparkles } from "lucide-react";
-import { ABOUT_CONTENT } from "@/data/site";
+import { ArrowDown, ArrowRight, Compass, Eye, Sparkles } from "lucide-react";
+import { ABOUT_CONTENT, SITE_INFO } from "@/data/site";
 import { buttonVariants } from "@/components/ui/button";
 import { SpotlightCard } from "@/components/motion/MotionPrimitives";
 import { FadeUp } from "@/components/motion/FadeUp";
@@ -44,7 +44,7 @@ export default function AboutPage() {
 
       <CurtainStack>
         {/* =================================================================
-            1. ABOUT EDITORIAL DARK HERO
+            1. ABOUT EDITORIAL DARK HERO (Technical #3: Shape Grid + DecryptedText)
             ================================================================= */}
         <StackingSection
           id="about-hero"
@@ -52,14 +52,98 @@ export default function AboutPage() {
           zIndex={10}
           theme="dark"
           isFirst
-          className="min-h-[88svh] lg:min-h-screen flex items-center pt-32 pb-20 sm:pt-40 sm:pb-24"
+          className="min-h-[90svh] lg:min-h-screen flex flex-col justify-between pt-20 sm:pt-24 pb-16 sm:pb-20"
         >
           <div className="pointer-events-none absolute inset-0 overflow-hidden">
-            <InteractiveGridCanvas cellSize={56} beamCount={5} showAurora={false} />
+            <InteractiveGridCanvas cellSize={52} beamCount={8} showAurora={true} />
+
+            {/* Architectural concentric geometric rings + crosshair ticks */}
+            <svg
+              aria-hidden="true"
+              viewBox="0 0 800 800"
+              className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 size-[680px] sm:size-[860px] opacity-70"
+            >
+              <circle
+                cx="400"
+                cy="400"
+                r="175"
+                fill="none"
+                stroke="rgba(255,255,255,0.045)"
+                strokeWidth="1"
+              />
+              <circle
+                cx="400"
+                cy="400"
+                r="285"
+                fill="none"
+                stroke="rgba(168,69,101,0.14)"
+                strokeWidth="1"
+                strokeDasharray="4 8"
+              />
+              <circle
+                cx="400"
+                cy="400"
+                r="380"
+                fill="none"
+                stroke="rgba(255,255,255,0.035)"
+                strokeWidth="1"
+              />
+              <line
+                x1="400"
+                y1="10"
+                x2="400"
+                y2="60"
+                stroke="rgba(211,176,165,0.22)"
+                strokeWidth="1"
+              />
+              <line
+                x1="400"
+                y1="740"
+                x2="400"
+                y2="790"
+                stroke="rgba(211,176,165,0.22)"
+                strokeWidth="1"
+              />
+              <line
+                x1="10"
+                y1="400"
+                x2="60"
+                y2="400"
+                stroke="rgba(211,176,165,0.22)"
+                strokeWidth="1"
+              />
+              <line
+                x1="740"
+                y1="400"
+                x2="790"
+                y2="400"
+                stroke="rgba(211,176,165,0.22)"
+                strokeWidth="1"
+              />
+            </svg>
           </div>
 
-          <div className="relative z-10 mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
-            <div className="max-w-3xl space-y-6">
+          <div className="relative z-10 mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8 flex-1 flex flex-col justify-between">
+            {/* Top Editorial Technical HUD Rail */}
+            <FadeUp immediate yOffset={8}>
+              <div className="flex flex-wrap items-center justify-between gap-4 pb-4 border-b border-white/10">
+                <div className="inline-flex items-center gap-2.5 font-mono text-[11px] uppercase tracking-[0.18em] text-white/80">
+                  <span className="size-2 rounded-full bg-[var(--brand-primary-bright)] shadow-[0_0_10px_var(--brand-primary-bright)]" />
+                  <DecryptedText text="DLS // STUDIO PROFILE" scrambleOnHover />
+                </div>
+
+                <div className="hidden sm:flex items-center gap-4 font-mono text-[11px] uppercase tracking-[0.16em] text-[var(--ink-on-dark-muted)]">
+                  <span>{SITE_INFO.location}</span>
+                  <span className="text-white/20">/</span>
+                  <span className="text-[var(--brand-sand)]">
+                    STRATEGY · CREATIVE · WEB
+                  </span>
+                </div>
+              </div>
+            </FadeUp>
+
+            {/* Centered Technical Core */}
+            <div className="my-auto py-8 sm:py-10 max-w-4xl mx-auto text-center space-y-6">
               <FadeUp immediate yOffset={10}>
                 <span className="inline-flex items-center gap-2 rounded-full border border-[var(--brand-primary)]/45 bg-[var(--brand-deep)]/65 px-4 py-1.5 text-xs font-mono uppercase tracking-[0.16em] text-white">
                   <Sparkles className="size-3.5 text-[var(--brand-primary-bright)]" />
@@ -70,26 +154,33 @@ export default function AboutPage() {
               <TextReveal
                 as="h1"
                 immediate
-                text={ABOUT_CONTENT.heroTitle}
-                className="text-4xl sm:text-5xl lg:text-6xl font-extrabold leading-[1.06] text-white"
-                highlightWords={["Logical", "Solutions"]}
-                highlightClassName="text-[var(--brand-primary-bright)]"
+                stagger={0.1}
+                className="text-4xl sm:text-6xl lg:text-[68px] font-extrabold tracking-[-0.035em] leading-[1.03] text-white"
+                lines={[
+                  <span key="about-l1">About Digital</span>,
+                  <DecryptedText
+                    key="about-l2"
+                    text="Logical Solutions"
+                    scrambleOnHover
+                    className="text-[var(--brand-primary-bright)] cursor-default"
+                  />,
+                ]}
               />
 
               <FadeUp immediate delay={0.14}>
-                <p className="text-lg sm:text-xl text-white/90 font-medium leading-relaxed">
+                <p className="max-w-2xl mx-auto text-lg sm:text-xl text-white/90 font-medium leading-relaxed">
                   {ABOUT_CONTENT.heroSubtitle}
                 </p>
               </FadeUp>
 
               <FadeUp immediate delay={0.2}>
-                <p className="text-base text-[var(--ink-on-dark-muted)] leading-relaxed max-w-2xl">
+                <p className="max-w-2xl mx-auto text-base text-[var(--ink-on-dark-muted)] leading-relaxed">
                   {ABOUT_CONTENT.heroBody}
                 </p>
               </FadeUp>
 
               <FadeUp immediate delay={0.26}>
-                <div className="pt-2">
+                <div className="pt-2 flex flex-wrap items-center justify-center gap-4">
                   <MagneticButton>
                     <Link
                       href="/contact"
@@ -103,9 +194,108 @@ export default function AboutPage() {
                       <ArrowRight className="size-4" />
                     </Link>
                   </MagneticButton>
+
+                  <a
+                    href="#origin"
+                    data-cursor="Origin"
+                    className={cn(
+                      buttonVariants({ variant: "outline", size: "lg" }),
+                      "h-12 px-6 rounded-xl border-white/25 bg-transparent text-white hover:bg-white hover:text-[var(--ink-primary)] font-medium transition-colors"
+                    )}
+                  >
+                    Read Our Origin
+                    <ArrowDown className="size-4" />
+                  </a>
                 </div>
               </FadeUp>
             </div>
+
+            {/* Bottom Technical Telemetry Strip */}
+            <FadeUp immediate delay={0.28}>
+              <div className="pt-5 border-t border-white/10 flex flex-wrap items-center justify-between gap-6 lg:pr-10 xl:pr-0">
+                <div className="flex flex-wrap items-center gap-x-6 gap-y-2">
+                  {ABOUT_CONTENT.smarterWayPillars.map((pillar, idx) => (
+                    <div
+                      key={pillar.title}
+                      className="inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.14em] text-[var(--ink-on-dark-muted)]"
+                    >
+                      <span className="text-[var(--brand-primary-bright)]">
+                        {String(idx + 1).padStart(2, "0")} /
+                      </span>
+                      <DecryptedText
+                        text={pillar.title}
+                        scrambleOnHover
+                        className="text-white/85 hover:text-[var(--brand-sand)] transition-colors"
+                      />
+                    </div>
+                  ))}
+                </div>
+
+                <div className="hidden md:flex items-center gap-3 shrink-0">
+                  <svg
+                    aria-hidden="true"
+                    viewBox="0 0 48 48"
+                    className="size-12"
+                  >
+                    <circle
+                      cx="24"
+                      cy="24"
+                      r="21"
+                      fill="none"
+                      stroke="rgba(255,255,255,0.12)"
+                      strokeWidth="1"
+                    />
+                    <circle
+                      cx="24"
+                      cy="24"
+                      r="13"
+                      fill="none"
+                      stroke="rgba(255,255,255,0.12)"
+                      strokeWidth="1"
+                    />
+                    <line
+                      x1="24"
+                      y1="2"
+                      x2="24"
+                      y2="46"
+                      stroke="rgba(255,255,255,0.1)"
+                      strokeWidth="1"
+                    />
+                    <line
+                      x1="2"
+                      y1="24"
+                      x2="46"
+                      y2="24"
+                      stroke="rgba(255,255,255,0.1)"
+                      strokeWidth="1"
+                    />
+                    <g className="dls-radar-sweep">
+                      <path
+                        d="M24 24 L24 3 A21 21 0 0 1 45 24 Z"
+                        fill="rgba(168, 69, 101, 0.28)"
+                      />
+                      <line
+                        x1="24"
+                        y1="24"
+                        x2="24"
+                        y2="3"
+                        stroke="var(--brand-primary-bright)"
+                        strokeWidth="1.25"
+                      />
+                    </g>
+                    <circle
+                      cx="24"
+                      cy="24"
+                      r="2"
+                      fill="var(--brand-sand)"
+                    />
+                  </svg>
+                  <span className="font-mono text-[10px] uppercase tracking-[0.16em] text-[var(--brand-sand)]">
+                    EST. ON CLARITY
+                  </span>
+                </div>
+              </div>
+            </FadeUp>
           </div>
         </StackingSection>
 
