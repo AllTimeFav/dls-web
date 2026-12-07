@@ -176,6 +176,13 @@
   }
 }
 
+/* Skip initial load curtain before first paint under reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  [data-dls-curtain] {
+    display: none !important;
+  }
+}
+
 /* Architectural Grid & Surface Patterns */
 .bg-arch-grid-dark {
   background-image:

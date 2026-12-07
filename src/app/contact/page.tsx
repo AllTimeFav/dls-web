@@ -45,10 +45,6 @@ export default function ContactPage() {
         >
           <div className="pointer-events-none absolute inset-0 overflow-hidden">
             <InteractiveGridCanvas cellSize={56} beamCount={6} showAurora={true} />
-            <div
-              aria-hidden="true"
-              className="absolute inset-0 bg-[radial-gradient(ellipse_56%_46%_at_50%_50%,rgba(10,10,11,0.86)_0%,rgba(10,10,11,0.38)_62%,transparent_100%)]"
-            />
           </div>
 
           <ContactHeroScope />

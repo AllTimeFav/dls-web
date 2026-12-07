@@ -27,6 +27,7 @@ import {
 } from "@/components/motion/SectionProgressRail";
 import { InteractiveGridCanvas } from "@/components/motion/InteractiveGridCanvas";
 import { DecryptedText } from "@/components/motion/DecryptedText";
+import { SiteLoadCurtain } from "@/components/motion/SiteLoadCurtain";
 import { HeroShowcaseDeck } from "@/components/sections/HeroShowcaseDeck";
 import { HomeProcessTimeline } from "@/components/sections/HomeProcessTimeline";
 import { PillarIcon, ServiceIcon } from "@/components/shared/ServiceIcon";
@@ -44,6 +45,7 @@ const HOME_SECTIONS: RailSection[] = [
 export default function HomePage() {
   return (
     <>
+      <SiteLoadCurtain />
       <SectionProgressRail sections={HOME_SECTIONS} />
 
       <CurtainStack>

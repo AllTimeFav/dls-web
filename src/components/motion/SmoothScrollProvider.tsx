@@ -110,6 +110,14 @@ function NativeRouteScrollSync() {
   return null;
 }
 
+const LENIS_OPTIONS = {
+  lerp: 0.08,
+  duration: 1.2,
+  smoothWheel: true,
+  syncTouch: false,
+  autoRaf: false,
+} as const;
+
 export function SmoothScrollProvider({
   children,
 }: {
@@ -136,31 +144,17 @@ export function SmoothScrollProvider({
     };
   }, [useLenisSmooth]);
 
-  if (!useLenisSmooth) {
-    return (
-      <MotionConfig reducedMotion="user">
-        <NativeRouteScrollSync />
-        {children}
-      </MotionConfig>
-    );
-  }
-
+  // Keep {children} mounted under a single MotionConfig so desktop hydration never remounts pages
   return (
-    <ReactLenis
-      root
-      ref={lenisRef}
-      options={{
-        lerp: 0.08,
-        duration: 1.2,
-        smoothWheel: true,
-        syncTouch: false,
-        autoRaf: false,
-      }}
-    >
-      <MotionConfig reducedMotion="user">
-        <LenisScrollSync />
-        {children}
-      </MotionConfig>
-    </ReactLenis>
+    <MotionConfig reducedMotion="user">
+      {useLenisSmooth ? (
+        <ReactLenis root ref={lenisRef} options={LENIS_OPTIONS}>
+          <LenisScrollSync />
+        </ReactLenis>
+      ) : (
+        <NativeRouteScrollSync />
+      )}
+      {children}
+    </MotionConfig>
   );
 }
