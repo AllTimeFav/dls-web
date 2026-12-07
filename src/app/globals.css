@@ -67,6 +67,19 @@
   --sidebar-accent-foreground: var(--brand-deep);
   --sidebar-border: var(--line-subtle);
   --sidebar-ring: var(--brand-primary);
+
+  /* === 5. Scrollbar Tokens === */
+  --scrollbar-thumb: var(--brand-primary-bright);
+  --scrollbar-thumb-hover: #bf5477;
+  --scrollbar-track: var(--surface-black);
+}
+
+@media (prefers-contrast: more) {
+  :root {
+    --scrollbar-thumb: #ffffff;
+    --scrollbar-thumb-hover: #ffffff;
+    --scrollbar-track: #000000;
+  }
 }
 
 @theme inline {
@@ -116,6 +129,8 @@
 
   html {
     @apply font-sans overflow-x-clip;
+    scrollbar-color: var(--scrollbar-thumb) var(--scrollbar-track);
+    scrollbar-width: thin;
   }
 
   body {
@@ -133,6 +148,31 @@
   ::selection {
     background-color: var(--brand-primary);
     color: #ffffff;
+  }
+}
+
+@supports not (scrollbar-color: auto) {
+  html {
+    scrollbar-width: auto;
+  }
+
+  html::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+
+  html::-webkit-scrollbar-track {
+    background: var(--scrollbar-track);
+  }
+
+  html::-webkit-scrollbar-thumb {
+    background: var(--scrollbar-thumb);
+    border-radius: 9999px;
+    border: 2px solid var(--scrollbar-track);
+  }
+
+  html::-webkit-scrollbar-thumb:hover {
+    background: var(--scrollbar-thumb-hover);
   }
 }
 

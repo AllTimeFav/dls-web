@@ -105,49 +105,51 @@ export default function HomePage() {
             </div>
 
             {/* Bottom Asymmetric Split: Narrative + Magnetic CTA | 3D Tilt Showcase Deck */}
-            <div className="pt-4 border-t border-white/12 grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 items-end">
-              <div className="lg:col-span-5 space-y-5">
-                <FadeUp immediate delay={0.14}>
-                  <p className="text-base sm:text-lg text-[var(--ink-on-dark-muted)] leading-relaxed">
-                    Strategic marketing, impactful content, and modern digital
-                    experiences engineered to help your business attract, engage,
-                    and convert with clarity.
-                  </p>
-                </FadeUp>
+            <div className="pt-5 border-t border-white/12 grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 items-stretch">
+              <div className="lg:col-span-5 flex flex-col justify-between gap-6 lg:pt-2 lg:pb-1">
+                <div className="space-y-5">
+                  <FadeUp immediate delay={0.14}>
+                    <p className="text-base sm:text-lg text-[var(--ink-on-dark-muted)] leading-relaxed">
+                      Strategic marketing, impactful content, and modern digital
+                      experiences engineered to help your business attract, engage,
+                      and convert with clarity.
+                    </p>
+                  </FadeUp>
 
-                <FadeUp immediate delay={0.22}>
-                  <div className="flex flex-wrap items-center gap-4">
-                    <MagneticButton>
+                  <FadeUp immediate delay={0.22}>
+                    <div className="flex flex-wrap items-center gap-4">
+                      <MagneticButton>
+                        <Link
+                          href="/contact"
+                          data-cursor="Start"
+                          className={cn(
+                            buttonVariants({ size: "lg" }),
+                            "h-12 px-7 rounded-xl bg-[var(--brand-primary)] hover:bg-[var(--brand-primary-hover)] text-white font-semibold transition-colors"
+                          )}
+                        >
+                          Start a Project
+                          <ArrowRight className="size-4" />
+                        </Link>
+                      </MagneticButton>
+
                       <Link
-                        href="/contact"
-                        data-cursor="Start"
+                        href="/services"
+                        data-cursor="Explore"
                         className={cn(
-                          buttonVariants({ size: "lg" }),
-                          "h-12 px-7 rounded-xl bg-[var(--brand-primary)] hover:bg-[var(--brand-primary-hover)] text-white font-semibold transition-colors"
+                          buttonVariants({ variant: "outline", size: "lg" }),
+                          "h-12 px-6 rounded-xl border-white/25 bg-transparent text-white hover:bg-white hover:text-[var(--ink-primary)] font-medium transition-colors"
                         )}
                       >
-                        Start a Project
-                        <ArrowRight className="size-4" />
+                        Explore Services
                       </Link>
-                    </MagneticButton>
-
-                    <Link
-                      href="/services"
-                      data-cursor="Explore"
-                      className={cn(
-                        buttonVariants({ variant: "outline", size: "lg" }),
-                        "h-12 px-6 rounded-xl border-white/25 bg-transparent text-white hover:bg-white hover:text-[var(--ink-primary)] font-medium transition-colors"
-                      )}
-                    >
-                      Explore Services
-                    </Link>
-                  </div>
-                </FadeUp>
+                    </div>
+                  </FadeUp>
+                </div>
 
                 <FadeUp immediate delay={0.28}>
                   <a
                     href="#expertise"
-                    className="inline-flex items-center gap-2 pt-1 font-mono text-xs uppercase tracking-[0.16em] text-white/60 hover:text-white transition-colors"
+                    className="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-[0.16em] text-white/60 hover:text-white transition-colors"
                   >
                     <ArrowDown className="size-3.5 text-[var(--brand-primary-bright)]" />
                     Scroll to explore capabilities
