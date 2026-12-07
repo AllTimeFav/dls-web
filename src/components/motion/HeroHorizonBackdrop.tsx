@@ -42,15 +42,6 @@ export function HeroHorizonBackdrop() {
       {/* Subtle Architectural Micro-Grid */}
       <InteractiveGridCanvas cellSize={56} beamCount={6} showAurora={false} />
 
-      {/* Soft Upper Vignette so Typography Reads with High Clarity */}
-      <div
-        className="absolute inset-0"
-        style={{
-          background:
-            "radial-gradient(ellipse 72% 58% at 50% 42%, rgba(10, 10, 11, 0.28) 0%, rgba(10, 10, 11, 0.56) 72%, rgba(10, 10, 11, 0.78) 100%)",
-        }}
-      />
-
       {/* Concentric Architectural Orbital Hairlines (Studio DNA shared with About) */}
       <svg
         viewBox="0 0 1200 1200"
