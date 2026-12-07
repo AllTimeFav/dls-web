@@ -44,6 +44,17 @@ export interface FaqItem {
   answer: string;
 }
 
+export interface TeamMember {
+  id: string;
+  name: string;
+  initials: string;
+  handle: string;
+  role: string;
+  specialty: string;
+  bio: string;
+  image?: string;
+}
+
 export const SITE_INFO = {
   name: "Digital Logical Solutions",
   shortName: "DLS",
@@ -388,4 +399,43 @@ export const CONTACT_SELECT_OPTIONS = [
     label: `${p.name} (Package)`,
   })),
   { value: "custom-solution", label: "Custom Growth Solution" },
+];
+
+export const TEAM_MEMBERS: TeamMember[] = [
+  {
+    id: "hamza-tariq",
+    name: "Hamza Tariq",
+    initials: "HT",
+    handle: "@hamza.dls",
+    role: "Strategy & Growth Lead",
+    specialty: "Search & Acquisition",
+    bio: "Leads campaign roadmaps, paid search architecture, and measurable growth planning across client engagements.",
+  },
+  {
+    id: "ayesha-siddiqui",
+    name: "Ayesha Siddiqui",
+    initials: "AS",
+    handle: "@ayesha.dls",
+    role: "Creative & Content Director",
+    specialty: "Brand & Social Systems",
+    bio: "Shapes brand voice, visual identity systems, and cohesive social storytelling built for steady audience trust.",
+  },
+  {
+    id: "bilal-mehmood",
+    name: "Bilal Mehmood",
+    initials: "BM",
+    handle: "@bilal.dls",
+    role: "Lead Web Engineer",
+    specialty: "Next.js & Modern UI",
+    bio: "Architects fast, accessible web experiences with clean code, responsive precision, and purposeful motion.",
+  },
+  {
+    id: "zainab-farooq",
+    name: "Zainab Farooq",
+    initials: "ZF",
+    handle: "@zainab.dls",
+    role: "Performance & SEO Specialist",
+    specialty: "Analytics & Technical SEO",
+    bio: "Drives technical site health, local discovery signals, and transparent milestone reporting from kickoff to launch.",
+  },
 ];

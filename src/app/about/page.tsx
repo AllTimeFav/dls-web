@@ -20,6 +20,7 @@ import { InteractiveGridCanvas } from "@/components/motion/InteractiveGridCanvas
 import { AnimatedBorderBeam } from "@/components/motion/AnimatedBorderBeam";
 import { DecryptedText } from "@/components/motion/DecryptedText";
 import { GsapKineticStatement } from "@/components/motion/GsapKineticStatement";
+import { AboutTeamFolder } from "@/components/sections/AboutTeamFolder";
 import { PillarIcon } from "@/components/shared/ServiceIcon";
 import { CtaBanner } from "@/components/shared/CtaBanner";
 import { cn } from "@/lib/utils";
@@ -32,6 +33,7 @@ export const metadata: Metadata = {
 const ABOUT_SECTIONS: RailSection[] = [
   { id: "about-hero", label: "About" },
   { id: "origin", label: "Origin" },
+  { id: "team", label: "Team" },
   { id: "values", label: "Values" },
   { id: "statement", label: "Scale" },
   { id: "promise", label: "Promise" },
@@ -393,12 +395,34 @@ export default function AboutPage() {
         </StackingSection>
 
         {/* =================================================================
-            3. VALUES & MISSION / VISION — Staggered Cards + Contrast Split
+            3. CORE TEAM — Curtain-Up Dark Interactive 4-Card Folder
+            ================================================================= */}
+        <StackingSection
+          id="team"
+          label="Team"
+          zIndex={14}
+          theme="dark"
+          className="py-20 sm:py-24 flex items-center"
+        >
+          <div className="pointer-events-none absolute inset-0 overflow-hidden rounded-[inherit]">
+            <div
+              aria-hidden="true"
+              className="hidden lg:block absolute top-1/4 right-1/4 size-96 rounded-full bg-[var(--brand-primary)]/16 blur-[120px]"
+            />
+          </div>
+
+          <div className="relative z-10 mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
+            <AboutTeamFolder />
+          </div>
+        </StackingSection>
+
+        {/* =================================================================
+            4. VALUES & MISSION / VISION — Staggered Cards + Contrast Split
             ================================================================= */}
         <StackingSection
           id="values"
           label="Values"
-          zIndex={14}
+          zIndex={16}
           theme="light"
           fullHeight={false}
           className="bg-[var(--surface-subtle)] py-20 sm:py-24"
@@ -476,12 +500,12 @@ export default function AboutPage() {
         </StackingSection>
 
         {/* =================================================================
-            4. PINNED SCROLL-SCRUBBED KINETIC STATEMENT ("YOURS ... NEXT?")
+            5. PINNED SCROLL-SCRUBBED KINETIC STATEMENT ("YOURS ... NEXT?")
             ================================================================= */}
         <StackingSection
           id="statement"
           label="Scale"
-          zIndex={16}
+          zIndex={18}
           theme="dark"
           pin={false}
           fullHeight={false}
@@ -490,12 +514,12 @@ export default function AboutPage() {
         </StackingSection>
 
         {/* =================================================================
-            5. OUR PROMISE & FINAL CTA (Curtain-Up White)
+            6. OUR PROMISE & FINAL CTA (Curtain-Up White)
             ================================================================= */}
         <StackingSection
           id="promise"
           label="Promise"
-          zIndex={18}
+          zIndex={20}
           theme="light"
           isLast
           fullHeight={false}
