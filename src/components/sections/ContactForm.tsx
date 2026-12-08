@@ -40,9 +40,11 @@ export function ContactForm() {
   const [serviceOverride, setServiceOverride] = useState<string | null>(null);
   const service = serviceOverride ?? matchedOption?.value ?? "";
   const [details, setDetails] = useState("");
+  const [website, setWebsite] = useState("");
 
   const [touched, setTouched] = useState<Record<string, boolean>>({});
   const [errors, setErrors] = useState<FormErrors>({});
+  const [submitError, setSubmitError] = useState<string | null>(null);
   const [submitting, setSubmitting] = useState(false);
   const [submitted, setSubmitted] = useState(false);
 
@@ -114,8 +116,9 @@ export function ContactForm() {
     }
   }
 
-  function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
+  async function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
+    setSubmitError(null);
 
     const nextErrors: FormErrors = {
       fullName: validateField("fullName", fullName),
@@ -144,10 +147,44 @@ export function ContactForm() {
     }
 
     setSubmitting(true);
-    setTimeout(() => {
-      setSubmitting(false);
+    try {
+      const response = await fetch("/api/contact", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          fullName,
+          email,
+          company,
+          service,
+          details,
+          website,
+        }),
+      });
+
+      const data = (await response.json().catch(() => null)) as {
+        error?: string;
+        fieldErrors?: FormErrors;
+      } | null;
+
+      if (!response.ok) {
+        if (data?.fieldErrors) {
+          setErrors((prev) => ({ ...prev, ...data.fieldErrors }));
+        }
+        setSubmitError(
+          data?.error ||
+            "Unable to send your message right now. Please try again shortly."
+        );
+        return;
+      }
+
       setSubmitted(true);
-    }, 500);
+    } catch {
+      setSubmitError(
+        "Network error while sending your message. Please check your connection and try again."
+      );
+    } finally {
+      setSubmitting(false);
+    }
   }
 
   function handleReset() {
@@ -155,7 +192,9 @@ export function ContactForm() {
     setEmail("");
     setCompany("");
     setDetails("");
+    setWebsite("");
     setErrors({});
+    setSubmitError(null);
     setTouched({});
     setSubmitted(false);
   }
@@ -190,7 +229,23 @@ export function ContactForm() {
             shortly.
           </p>
         </div>
-        <div className="pt-2">
+        <AnimatePresence>
+        {submitError && (
+          <motion.div
+            role="alert"
+            initial={{ opacity: 0, y: -4 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -4 }}
+            transition={{ duration: 0.2, ease: DLS_EASE }}
+            className="flex items-start gap-2.5 rounded-xl border border-[var(--destructive)]/30 bg-[var(--destructive)]/8 px-3.5 py-3 text-xs sm:text-sm text-[var(--destructive)]"
+          >
+            <AlertCircle className="size-4 shrink-0 mt-0.5" />
+            <span>{submitError}</span>
+          </motion.div>
+        )}
+      </AnimatePresence>
+
+      <div className="pt-2">
           <Button
             type="button"
             variant="outline"
@@ -212,6 +267,19 @@ export function ContactForm() {
       aria-labelledby="contact-form-heading"
       className="rounded-3xl border border-[var(--border)] bg-[var(--surface-white)] p-6 sm:p-9 shadow-[0_20px_50px_-24px_rgba(10,10,11,0.12)] space-y-5"
     >
+      {/* Honeypot field for basic bot filtering */}
+      <div className="sr-only" aria-hidden="true">
+        <label htmlFor="website-field">Website</label>
+        <input
+          id="website-field"
+          name="website"
+          type="text"
+          tabIndex={-1}
+          autoComplete="off"
+          value={website}
+          onChange={(e) => setWebsite(e.target.value)}
+        />
+      </div>
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
         {/* Full Name */}
         <div className="space-y-1.5">
@@ -426,6 +494,22 @@ export function ContactForm() {
           )}
         </AnimatePresence>
       </div>
+
+      <AnimatePresence>
+        {submitError && (
+          <motion.div
+            role="alert"
+            initial={{ opacity: 0, y: -4 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -4 }}
+            transition={{ duration: 0.2, ease: DLS_EASE }}
+            className="flex items-start gap-2.5 rounded-xl border border-[var(--destructive)]/30 bg-[var(--destructive)]/8 px-3.5 py-3 text-xs sm:text-sm text-[var(--destructive)]"
+          >
+            <AlertCircle className="size-4 shrink-0 mt-0.5" />
+            <span>{submitError}</span>
+          </motion.div>
+        )}
+      </AnimatePresence>
 
       <div className="pt-2">
         <MagneticButton className="w-full">

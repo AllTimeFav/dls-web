@@ -135,12 +135,9 @@ export function StackingSection({
       : "bg-[var(--surface-white)] text-[var(--ink-primary)]";
 
   const incomingCurtainClasses = !isFirst
-    ? cn(
-        "rounded-t-[1.75rem] lg:rounded-t-[2rem]",
-        theme === "light"
-          ? "border-t border-black/10 shadow-[0_-24px_60px_-14px_rgba(10,10,11,0.32)]"
-          : "border-t border-white/12 shadow-[0_-24px_60px_-14px_rgba(0,0,0,0.6)]"
-      )
+    ? theme === "light"
+      ? "border-t border-black/10 shadow-[0_-24px_60px_-14px_rgba(10,10,11,0.32)]"
+      : "border-t border-white/12 shadow-[0_-24px_60px_-14px_rgba(0,0,0,0.6)]"
     : "";
 
   return (
